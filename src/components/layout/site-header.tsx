@@ -227,11 +227,11 @@ export function SiteHeader() {
     return () => ro.disconnect();
   }, []);
 
-  // Re-publish whenever the collapse state changes (height changes).
+  // Re-publish on every render so --header-h never goes stale.
   useLayoutEffect(() => {
     const el = headerRef.current;
     if (el) document.documentElement.style.setProperty("--header-h", `${el.getBoundingClientRect().height}px`);
-  }, [collapsed, pageRowVisible]);
+  });
 
   // Collapse on scroll.
   useLayoutEffect(() => {
