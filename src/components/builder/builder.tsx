@@ -1020,7 +1020,8 @@ export function Builder() {
           // its parent, so it unsticks exactly when the visitor reads the panel below.
           // Fixed keeps the canvas on screen for the whole step; content scrolls under it.
           // The panel chrome (header + padding) is desktop-only so --canvas-h stays exact.
-          mobileStep3 && "bg-bg-0 fixed inset-x-0 top-[var(--header-h)] z-30 gap-2 rounded-none border-0 pb-4 shadow-none",
+          mobileStep3 &&
+            "bg-bg-0 fixed inset-x-0 top-[var(--header-h)] z-30 gap-2 rounded-none border-0 pb-4 shadow-none",
         )}
       >
         {/* Canvas panel head (P52-2b): LIVE PREVIEW + the current side. */}

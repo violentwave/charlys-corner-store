@@ -35,7 +35,8 @@ test("--header-h equals header rendered height after load and scroll", async ({ 
   await page.goto("/");
   await page.waitForTimeout(1200);
   const header = page.getByRole("banner");
-  const readHeaderH = () => page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--header-h").trim());
+  const readHeaderH = () =>
+    page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--header-h").trim());
   const h1 = await header.boundingBox();
   expect(h1).not.toBeNull();
   expect(Math.round(parseFloat(await readHeaderH()))).toBe(Math.round(h1!.height));
@@ -48,7 +49,9 @@ test("--header-h equals header rendered height after load and scroll", async ({ 
 test("mobile step 3: canvas top >= header bottom", async ({ page }) => {
   mobileOnly();
   await page.setExtraHTTPHeaders({ "x-forwarded-for": `203.0.113.${1 + Math.floor(Math.random() * 254)}` });
-  await page.request.post("/api/test/session", { data: { email: `hf-${Date.now()}-${test.info().workerIndex}@example.com` } });
+  await page.request.post("/api/test/session", {
+    data: { email: `hf-${Date.now()}-${test.info().workerIndex}@example.com` },
+  });
   await page.goto("/design");
   await expect(page.getByTestId("garment-picker")).toBeVisible({ timeout: 30_000 });
   await page.getByRole("button", { name: "Step 3: Design" }).click();
@@ -57,7 +60,7 @@ test("mobile step 3: canvas top >= header bottom", async ({ page }) => {
   const canvas = await page.getByTestId("builder-canvas").boundingBox();
   expect(header).not.toBeNull();
   expect(canvas).not.toBeNull();
-  expect(canvas!.y).toBeGreaterThanOrEqual((header!.y + header!.height) - 2);
+  expect(canvas!.y).toBeGreaterThanOrEqual(header!.y + header!.height - 2);
 });
 
 test("footer is last on a short page", async ({ page }) => {
@@ -117,7 +120,9 @@ test("axe: no serious/critical issues (best-effort)", async ({ page }) => {
   for (const path of ["/", "/about"]) {
     await page.goto(path);
     const results = await new AxeBuilder({ page }).analyze();
-    const bad = results.violations.filter((v: { impact?: string }) => v.impact === "serious" || v.impact === "critical");
+    const bad = results.violations.filter(
+      (v: { impact?: string }) => v.impact === "serious" || v.impact === "critical",
+    );
     expect(bad, `${path}: ${bad.map((b: { id: string }) => b.id).join(", ")}`).toHaveLength(0);
   }
 });

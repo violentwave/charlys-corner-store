@@ -192,10 +192,8 @@ export function SiteHeader() {
         transitionTypes={["nav-forward"]}
         aria-current={active ? (isHome && item.homeSection ? "location" : "page") : undefined}
         onClick={(event) => onNavClick(event, item)}
-        className={`relative inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-1.5 font-mono text-[13px] uppercase tracking-wider transition-colors duration-150 ${
-          active
-            ? "glass-chip text-neon-cyan"
-            : "text-text-2 hover:text-text-1"
+        className={`relative inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 font-mono text-[13px] tracking-wider whitespace-nowrap uppercase transition-colors duration-150 ${
+          active ? "glass-chip text-neon-cyan" : "text-text-2 hover:text-text-1"
         }`}
       >
         <span aria-hidden="true" className="text-neon-pink">
@@ -268,11 +266,11 @@ export function SiteHeader() {
             collapsed ? "invisible max-h-0 opacity-0" : "visible max-h-12 opacity-100"
           }`}
         >
-          <div className="glass-chip mb-2 inline-flex items-center gap-3 rounded-full px-3 py-1 font-mono text-[11px] uppercase tracking-[0.16em] text-text-2">
+          <div className="glass-chip text-text-2 mb-2 inline-flex items-center gap-3 rounded-full px-3 py-1 font-mono text-[11px] tracking-[0.16em] uppercase">
             {/* desktop */}
             <span className="hidden items-center gap-3 sm:inline-flex">
               <span className="inline-flex items-center gap-1.5">
-                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-neon-green" />
+                <span aria-hidden="true" className="bg-neon-green h-1.5 w-1.5 rounded-full" />
                 PORT ST. LUCIE · FL
               </span>
               <span>CUSTOM APPAREL &amp; SCREEN PRINTING</span>
@@ -283,7 +281,7 @@ export function SiteHeader() {
             {/* phone */}
             <span className="inline-flex items-center gap-2 sm:hidden">
               <span className="inline-flex items-center gap-1.5">
-                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-neon-green" />
+                <span aria-hidden="true" className="bg-neon-green h-1.5 w-1.5 rounded-full" />
                 PORT ST. LUCIE · FL
               </span>
               <span className="text-neon-yellow">15% OFF 2ND ORDER</span>
@@ -293,13 +291,9 @@ export function SiteHeader() {
 
         {/* Bar */}
         <div className="glass rounded-2xl">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-2 px-3 py-2 lg:flex-nowrap lg:gap-2 lg:py-0 lg:h-[68px]">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2 px-3 py-2 lg:h-[68px] lg:flex-nowrap lg:gap-2 lg:py-0">
             {/* logo block */}
-            <Link
-              href="/"
-              className="order-1 flex shrink-0 items-center gap-2"
-              aria-label={`${site.name} home`}
-            >
+            <Link href="/" className="order-1 flex shrink-0 items-center gap-2" aria-label={`${site.name} home`}>
               <Image
                 src="/brand/logo.png"
                 alt={`${site.name} logo`}
@@ -319,7 +313,7 @@ export function SiteHeader() {
             {/* desktop primary nav */}
             <nav
               aria-label="Primary"
-              className="order-3 hidden basis-full items-center justify-center gap-1 lg:order-2 lg:flex lg:basis-auto lg:flex-1"
+              className="order-3 hidden basis-full items-center justify-center gap-1 lg:order-2 lg:flex lg:flex-1 lg:basis-auto"
             >
               {primaryNav.map((item, i) => renderNavLink(item, i))}
             </nav>
@@ -394,10 +388,10 @@ export function SiteHeader() {
                 pageRowVisible ? "visible max-h-12 opacity-100" : "invisible max-h-0 opacity-0"
               }`}
             >
-              <div className="border-[var(--glass-border)] -mx-3 border-t px-3 pt-2">
+              <div className="-mx-3 border-t border-[var(--glass-border)] px-3 pt-2">
                 <nav
                   aria-label="Primary"
-                  className={`flex items-center gap-1 overflow-x-auto pb-1 [scroll-snap-type:x_mandatory] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
+                  className={`flex [scroll-snap-type:x_mandatory] [scrollbar-width:none] items-center gap-1 overflow-x-auto pb-1 [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden ${
                     pageRowVisible ? "visible" : "invisible"
                   }`}
                 >
@@ -441,8 +435,8 @@ export function SiteHeader() {
             open ? "translate-x-0" : "translate-x-full"
           }`}
         >
-          <div className="border-[var(--glass-border)] flex items-center justify-between border-b px-5 py-4">
-            <span className="font-mono text-neon-cyan text-sm tracking-widest uppercase">[ MENU ]</span>
+          <div className="flex items-center justify-between border-b border-[var(--glass-border)] px-5 py-4">
+            <span className="text-neon-cyan font-mono text-sm tracking-widest uppercase">[ MENU ]</span>
             <button
               type="button"
               className="glass-chip focus-visible:ring-neon-cyan inline-flex h-11 w-11 items-center justify-center rounded-xl focus-visible:ring-2 focus-visible:outline-none"
