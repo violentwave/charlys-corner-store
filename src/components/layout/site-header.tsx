@@ -227,8 +227,18 @@ export function SiteHeader() {
     return () => ro.disconnect();
   }, []);
 
+  // Re-publish whenever the collapse state changes (height changes).
+  useLayoutEffect(() => {
+    const el = headerRef.current;
+    if (el) document.documentElement.style.setProperty("--header-h", `${el.getBoundingClientRect().height}px`);
+  }, [collapsed, pageRowVisible]);
+
   // Collapse on scroll.
   useLayoutEffect(() => {
+    const el = headerRef.current;
+    const publishHeaderH = () => {
+      if (el) document.documentElement.style.setProperty("--header-h", `${el.getBoundingClientRect().height}px`);
+    };
     let raf = 0;
     const onScroll = () => {
       if (raf) return;
@@ -245,6 +255,7 @@ export function SiteHeader() {
           else if (delta < -8) setPageRowVisible(true);
         }
         lastY.current = y;
+        publishHeaderH();
       });
     };
     lastY.current = window.scrollY;
