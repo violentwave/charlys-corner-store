@@ -895,7 +895,7 @@ export function Builder() {
     <div
       className={cn(
         "border-border bg-bg-1/90 relative z-40 overflow-hidden rounded-xl border",
-        mobileStep3 && "scroll-mt-[calc(var(--header-h)+var(--canvas-h)+1rem)]",
+        mobileStep3 && "scroll-mt-[calc(var(--header-h)+max(42svh,260px)+1rem)]",
       )}
       data-testid="builder-progress"
     >
@@ -911,7 +911,7 @@ export function Builder() {
                 className={cn(
                   "min-w-0 flex-1",
                   step !== id && "max-[400px]:flex-none",
-                  mobileStep3 && "scroll-mt-[calc(var(--header-h)+var(--canvas-h)+1rem)]",
+                  mobileStep3 && "scroll-mt-[calc(var(--header-h)+max(42svh,260px)+1rem)]",
                 )}
                 aria-current={step === id ? "step" : undefined}
               >
@@ -921,7 +921,7 @@ export function Builder() {
                   aria-label={`Step ${id}: ${label}`}
                   className={cn(
                     "focus-visible:ring-neon-cyan flex min-h-11 w-full items-center gap-1.5 rounded-lg px-1 text-left text-[11px] font-semibold transition-colors duration-[var(--motion-fast)] focus-visible:ring-2 focus-visible:outline-none sm:text-xs",
-                    mobileStep3 && "scroll-mt-[calc(var(--header-h)+var(--canvas-h)+1rem)]",
+                    mobileStep3 && "scroll-mt-[calc(var(--header-h)+max(42svh,260px)+1rem)]",
                     step === id
                       ? "bg-studio-active text-text-1"
                       : done
@@ -1110,7 +1110,7 @@ export function Builder() {
           "flex min-w-0 flex-col gap-4",
           // Mobile step 3: goStep's scrollIntoView must land the panel below the sticky
           // canvas + tabs, not at the viewport top (which the sticky canvas covers).
-          mobileStep3 && "scroll-mt-[calc(var(--header-h)+var(--canvas-h)+1rem)]",
+          mobileStep3 && "scroll-mt-[calc(var(--header-h)+max(42svh,260px)+1rem)]",
           // Desktop step 1: the panel is exactly as tall as the preview; the garment list
           // scrolls inside it (Logan, 2026-11-26). h-0 + min-h-full = "the row's height".
           step === 1 && !success && "lg:h-0 lg:min-h-full lg:self-stretch",
