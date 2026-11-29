@@ -894,7 +894,7 @@ export function Builder() {
   const stepProgress = (
     <div
       className={cn(
-        "border-border bg-bg-1/90 overflow-hidden rounded-xl border",
+        "border-border bg-bg-1/90 relative z-40 overflow-hidden rounded-xl border",
         mobileStep3 && "scroll-mt-[calc(var(--header-h)+var(--canvas-h)+1rem)]",
       )}
       data-testid="builder-progress"
