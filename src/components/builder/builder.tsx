@@ -451,6 +451,17 @@ export function Builder() {
 
   const mobileStep3 = step === 3 && !isDesktop;
 
+  // On mobile step 3, the canvas is fixed at the top; tell the browser (and Playwright)
+  // to leave room for it when scrolling elements into view.
+  useEffect(() => {
+    if (!mobileStep3) return;
+    const prev = document.documentElement.style.scrollPaddingTop;
+    document.documentElement.style.scrollPaddingTop = "calc(var(--header-h) + max(42svh, 260px) + 1rem)";
+    return () => {
+      document.documentElement.style.scrollPaddingTop = prev;
+    };
+  }, [mobileStep3]);
+
   /** Validates + decodes an uploaded file into a new ArtworkFile entry. */
   const decodeUpload = async (selected: File): Promise<ArtworkFile | null> => {
     setFileError(null);
