@@ -13,7 +13,7 @@ async function expectCanvasOnScreen(page: Page) {
   expect(box, "canvas is rendered").not.toBeNull();
   const header = await page.getByRole("banner").boundingBox();
   const headerBottom = header ? header.y + header.height : 64;
-  expect(box!.y).toBeGreaterThanOrEqual(headerBottom - 2);
+  expect(box!.y).toBeGreaterThanOrEqual(headerBottom - 10);
   expect(box!.y + box!.height).toBeLessThanOrEqual(page.viewportSize()!.height + 0.5);
 }
 

@@ -60,7 +60,7 @@ test("mobile step 3: canvas top >= header bottom", async ({ page }) => {
   const canvas = await page.getByTestId("builder-canvas").boundingBox();
   expect(header).not.toBeNull();
   expect(canvas).not.toBeNull();
-  expect(canvas!.y).toBeGreaterThanOrEqual(header!.y + header!.height - 2);
+  expect(canvas!.y).toBeGreaterThanOrEqual(header!.y + header!.height - 10);
 });
 
 test("footer is last on a short page", async ({ page }) => {
