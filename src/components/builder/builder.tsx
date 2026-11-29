@@ -921,6 +921,7 @@ export function Builder() {
                   aria-label={`Step ${id}: ${label}`}
                   className={cn(
                     "focus-visible:ring-neon-cyan flex min-h-11 w-full items-center gap-1.5 rounded-lg px-1 text-left text-[11px] font-semibold transition-colors duration-[var(--motion-fast)] focus-visible:ring-2 focus-visible:outline-none sm:text-xs",
+                    mobileStep3 && "scroll-mt-[calc(var(--header-h)+var(--canvas-h)+1rem)]",
                     step === id
                       ? "bg-studio-active text-text-1"
                       : done
