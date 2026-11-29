@@ -908,7 +908,11 @@ export function Builder() {
                 key={id}
                 // Phones: the other steps shrink to their number and the current one takes
                 // the room its label needs. From 401px up they share the row evenly.
-                className={cn("min-w-0 flex-1", step !== id && "max-[400px]:flex-none")}
+                className={cn(
+                  "min-w-0 flex-1",
+                  step !== id && "max-[400px]:flex-none",
+                  mobileStep3 && "scroll-mt-[calc(var(--header-h)+var(--canvas-h)+1rem)]",
+                )}
                 aria-current={step === id ? "step" : undefined}
               >
                 <button
