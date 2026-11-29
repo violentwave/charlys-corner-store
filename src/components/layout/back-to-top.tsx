@@ -15,9 +15,9 @@ export function BackToTop() {
     <button
       type="button"
       onClick={onClick}
-      className="text-text-3 hover:text-neon-cyan focus-visible:ring-neon-cyan inline-flex min-h-[44px] items-center rounded-md px-2 text-xs transition-colors focus-visible:ring-2 focus-visible:outline-none"
+      className="text-neon-cyan hover:text-neon-cyan focus-visible:ring-neon-cyan inline-flex min-h-[44px] items-center rounded-md px-2 font-mono text-xs uppercase tracking-widest transition-colors focus-visible:ring-2 focus-visible:outline-none"
     >
-      Back to top ↑
+      BACK TO TOP ↑
     </button>
   );
 }

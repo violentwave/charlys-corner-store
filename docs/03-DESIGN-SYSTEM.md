@@ -109,6 +109,16 @@ Reduced-motion rule: every animation and keyframe is defined inside `@media (pre
 - Never convey state by color alone (garment color swatches carry names and aria-labels).
 - All builder actions keyboard-operable (arrow keys nudge, +/- scale, R rotate).
 
+## Header + footer (Grid Runner glass) (P53-1)
+
+Tokens (in `src/styles/tokens.css`): `--glass-bg`, `--glass-tint`, `--glass-border`, `--glass-highlight`, `--glass-shadow`, `--glass-blur`, `--chip-bg`, `--chip-highlight`, plus `--header-h` (default 64px, published by a ResizeObserver on `<header>`).
+
+Utilities (in `src/app/globals.css`): `glass` (tint over bg + blur + border + shadow + faint top-left sheen via `::before`), `glass-chip` (chip bg + border + highlight, no blur), `clip-corners` (10px) and `clip-corners-sm` (8px). Fallbacks: `@supports not (backdrop-filter: blur(1px))` and `prefers-reduced-transparency: reduce` → solid `var(--bg-1)`, no blur, same border.
+
+`--header-h` replaces the hard-coded 64px in `globals.css` (`scroll-margin-top`) and the builder (`top-[var(--header-h)]`, `scroll-mt-[calc(var(--header-h)+var(--canvas-h)+1rem)]`), and `studio-hero.tsx` (`scroll-mt-[var(--header-h)]`).
+
+Collapse rule: once `scrollY > 24px`, the status strip and the phone page row collapse (height → 0, opacity → 0, 200ms `--ease-out-neon`); the bar itself never collapses. The phone page row returns on upward scroll > 8px. Reduced motion: instant. Reduced transparency: solid panels.
+
 ## Inspiration references (from research)
 - Rapid Silk Screen: Bungee Inline + Nunito pairing (retro display, friendly body)
 - Muzli dark-mode set: glass cards, sticky blur nav, gradient pill CTAs

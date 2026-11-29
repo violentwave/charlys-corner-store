@@ -20,6 +20,7 @@
   --color-neon-green: var(--neon-green);
   --color-danger: var(--danger);
   --color-builder-backdrop: var(--builder-backdrop);
+  --color-glass-border: var(--glass-border);
 
   --shadow-glow-pink: var(--glow-pink);
   --shadow-glow-cyan: var(--glow-cyan);
@@ -42,7 +43,7 @@
   }
   /* One-page Home: sections scroll to just under the sticky header (h-16). */
   section[id] {
-    scroll-margin-top: 64px;
+    scroll-margin-top: var(--header-h);
   }
   body {
     background: var(--bg-0);
@@ -91,6 +92,76 @@
   background: var(--grad-horizon);
 }
 
+/* Grid Runner glass (P53-1) */
+@utility glass {
+  position: relative;
+  background-color: var(--glass-bg);
+  background-image: var(--glass-tint);
+  backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
+  overflow: hidden;
+}
+
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 20% 10%, rgb(255 255 255 / 0.08), transparent 55%);
+  pointer-events: none;
+  border-radius: inherit;
+  z-index: 0;
+}
+
+@utility glass-chip {
+  background-color: var(--chip-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--chip-highlight);
+}
+
+@utility clip-corners {
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+
+@utility clip-corners-sm {
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .glass {
+    background-color: var(--bg-1);
+    background-image: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass {
+    background-color: var(--bg-1);
+    background-image: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@keyframes blink-cursor {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-blink-cursor {
+    animation: blink-cursor 1s steps(1) infinite;
+  }
+}
 /* Studio (P52-2b): the Figma reference's chrome title, sun disc, active step and grid. */
 @utility text-gradient-chrome {
   background: var(--grad-chrome);

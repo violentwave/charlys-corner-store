@@ -56,4 +56,17 @@
   /* Builder canvas backdrop — plain neutral studio gray, deliberately NOT a neon color
      (docs/04 §2: the theme never touches the garment, the canvas, or the export). */
   --builder-backdrop: #e9e9ec;
+
+  /* Header height — published by ResizeObserver on <header>; 64px SSR default. */
+  --header-h: 64px;
+
+  /* Grid Runner glass (P53-1) */
+  --glass-bg: rgb(10 10 20 / 0.55);
+  --glass-tint: linear-gradient(160deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.025) 50%, rgb(255 255 255 / 0.04));
+  --glass-border: rgb(255 255 255 / 0.1);
+  --glass-highlight: inset 0 1px 0 rgb(255 255 255 / 0.18);
+  --glass-shadow: 0 12px 32px rgb(0 0 0 / 0.35);
+  --glass-blur: 16px;
+  --chip-bg: rgb(255 255 255 / 0.05);
+  --chip-highlight: inset 0 1px 0 rgb(255 255 255 / 0.14);
 }

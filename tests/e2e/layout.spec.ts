@@ -42,11 +42,15 @@ test("closed site menu is not keyboard-reachable", async ({ page }) => {
   }
 });
 
-test("narrow viewport uses the hamburger and has no horizontal scroll", async ({ page }) => {
+test("narrow viewport: primary nav is the page row and no horizontal scroll", async ({ page }) => {
   await page.setViewportSize({ width: 900, height: 800 });
   await page.goto("/");
   await expect(page.getByRole("button", { name: /open menu/i })).toBeVisible();
-  await expect(page.getByRole("navigation", { name: /^primary$/i })).toBeHidden();
+  const nav = page.getByRole("navigation", { name: /^primary$/i });
+  await expect(nav).toBeVisible();
+  await expect(nav.getByRole("link")).toHaveCount(5);
+  const overflowX = await nav.evaluate((el) => getComputedStyle(el).overflowX);
+  expect(overflowX).toMatch(/auto|scroll/);
   const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth);
   expect(scrollWidth).toBeLessThanOrEqual(900);
 });

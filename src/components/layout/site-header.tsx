@@ -3,7 +3,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { addTransitionType, startTransition, useEffect, useRef, useState, type MouseEvent } from "react";
+import {
+  addTransitionType,
+  startTransition,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type MouseEvent,
+} from "react";
 
 import { CartLink } from "@/components/layout/cart-link";
 import { jumpToSection } from "@/components/layout/section-scroll";
@@ -28,6 +36,12 @@ export function SiteHeader() {
   const [cartCount, setCartCount] = useState(0);
   const drawerRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
+
+  // Collapse state for the status strip + phone page row.
+  const [collapsed, setCollapsed] = useState(false);
+  const [pageRowVisible, setPageRowVisible] = useState(true);
+  const lastY = useRef(0);
 
   const isHome = pathname === "/";
   // On other pages no section is highlighted (the path-based rule applies instead).
@@ -169,7 +183,7 @@ export function SiteHeader() {
     }
   };
 
-  const renderNavLink = (item: NavItem) => {
+  const renderNavLink = (item: NavItem, index: number) => {
     const active = isActive(item);
     return (
       <Link
@@ -178,10 +192,15 @@ export function SiteHeader() {
         transitionTypes={["nav-forward"]}
         aria-current={active ? (isHome && item.homeSection ? "location" : "page") : undefined}
         onClick={(event) => onNavClick(event, item)}
-        className={`relative px-3 py-2 text-sm font-medium transition-colors duration-150 ${
-          active ? "text-neon-cyan" : "text-text-2 hover:text-text-1"
+        className={`relative inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-1.5 font-mono text-[13px] uppercase tracking-wider transition-colors duration-150 ${
+          active
+            ? "glass-chip text-neon-cyan"
+            : "text-text-2 hover:text-text-1"
         }`}
       >
+        <span aria-hidden="true" className="text-neon-pink">
+          {String(index + 1).padStart(2, "0")}
+        </span>
         {item.label}
         {active ? (
           <span aria-hidden="true" className="bg-neon-cyan shadow-glow-cyan absolute inset-x-2 -bottom-0.5 h-0.5" />
@@ -197,89 +216,204 @@ export function SiteHeader() {
       ? `Open menu, signed in as ${user.name ?? user.email}`
       : "Open menu";
 
+  // Publish rendered header height as --header-h.
+  useLayoutEffect(() => {
+    const el = headerRef.current;
+    if (!el) return;
+    const update = () => {
+      document.documentElement.style.setProperty("--header-h", `${el.getBoundingClientRect().height}px`);
+    };
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  // Collapse on scroll.
+  useLayoutEffect(() => {
+    let raf = 0;
+    const onScroll = () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        const y = window.scrollY;
+        const delta = y - lastY.current;
+        if (y <= 24) {
+          setCollapsed(false);
+          setPageRowVisible(true);
+        } else {
+          setCollapsed(true);
+          if (delta > 0) setPageRowVisible(false);
+          else if (delta < -8) setPageRowVisible(true);
+        }
+        lastY.current = y;
+      });
+    };
+    lastY.current = window.scrollY;
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
     <>
-      <header className="bg-bg-0/80 sticky top-0 z-50 backdrop-blur-md" style={{ viewTransitionName: "site-header" }}>
-        <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4 sm:px-6">
-          <Link href="/" className="flex shrink-0 items-center gap-2" aria-label={`${site.name} home`}>
-            <Image
-              src="/brand/logo.png"
-              alt={`${site.name} logo`}
-              width={72}
-              height={48}
-              priority
-              className="h-12 w-auto"
-            />
-          </Link>
-
-          <nav aria-label="Primary" className="hidden flex-1 items-center justify-center gap-1 lg:flex">
-            {primaryNav.map(renderNavLink)}
-          </nav>
-
-          <div className="ml-auto flex items-center gap-2 lg:ml-0">
-            {signedIn && !loading ? <CartLink count={cartCount} /> : null}
-            {/* One "Design Your Own" CTA: full pill from lg, compact pill below (the other is display:none). */}
-            <Link
-              href="/#design"
-              transitionTypes={["nav-forward"]}
-              className="bg-neon-pink text-bg-0 shadow-glow-pink focus-visible:ring-neon-cyan hidden rounded-full px-5 py-2 text-sm font-semibold transition-transform duration-150 hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:outline-none lg:inline-flex"
-            >
-              Design Your Own
-            </Link>
-            <Link
-              href="/#design"
-              transitionTypes={["nav-forward"]}
-              aria-label="Design Your Own"
-              data-testid="design-cta-compact"
-              className="bg-neon-pink text-bg-0 shadow-glow-pink focus-visible:ring-neon-cyan inline-flex h-9 items-center rounded-full px-3 text-xs font-semibold transition-transform duration-150 hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:outline-none lg:hidden"
-            >
-              Design
-            </Link>
-
-            <button
-              ref={buttonRef}
-              type="button"
-              data-testid="menu-button"
-              className="text-text-1 hover:bg-bg-2 focus-visible:ring-neon-cyan relative inline-flex h-11 w-11 items-center justify-center rounded-md transition-colors focus-visible:ring-2 focus-visible:outline-none"
-              aria-expanded={open}
-              aria-controls="site-menu"
-              aria-label={menuButtonLabel}
-              onClick={() => setOpen((value) => !value)}
-            >
-              {user && !loading ? (
-                <span
-                  aria-hidden="true"
-                  data-testid="menu-member-dot"
-                  className="bg-neon-cyan shadow-glow-cyan absolute top-1.5 right-1.5 h-2 w-2 rounded-full"
-                />
-              ) : null}
-              <span aria-hidden="true" className="flex flex-col gap-1.5">
-                <span
-                  className={`block h-0.5 w-6 bg-current transition-transform duration-150 ${
-                    open ? "translate-y-2 rotate-45" : ""
-                  }`}
-                />
-                <span
-                  className={`block h-0.5 w-6 bg-current transition-opacity duration-150 ${
-                    open ? "opacity-0" : "opacity-100"
-                  }`}
-                />
-                <span
-                  className={`block h-0.5 w-6 bg-current transition-transform duration-150 ${
-                    open ? "-translate-y-2 -rotate-45" : ""
-                  }`}
-                />
+      <header
+        ref={headerRef}
+        className="sticky top-0 z-50 px-[10px] pt-2 md:px-[12px] lg:px-[18px]"
+        style={{ viewTransitionName: "site-header" }}
+      >
+        {/* Status strip */}
+        <div
+          data-testid="status-strip"
+          className={`flex justify-center overflow-hidden transition-all duration-200 ease-[var(--ease-out-neon)] sm:justify-start ${
+            collapsed ? "invisible max-h-0 opacity-0" : "visible max-h-12 opacity-100"
+          }`}
+        >
+          <div className="glass-chip mb-2 inline-flex items-center gap-3 rounded-full px-3 py-1 font-mono text-[11px] uppercase tracking-[0.16em] text-text-2">
+            {/* desktop */}
+            <span className="hidden items-center gap-3 sm:inline-flex">
+              <span className="inline-flex items-center gap-1.5">
+                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-neon-green" />
+                PORT ST. LUCIE · FL
               </span>
-            </button>
+              <span>CUSTOM APPAREL &amp; SCREEN PRINTING</span>
+              <Link href="/faq" className="text-neon-yellow underline-offset-4 hover:underline">
+                15% OFF YOUR 2ND ORDER
+              </Link>
+            </span>
+            {/* phone */}
+            <span className="inline-flex items-center gap-2 sm:hidden">
+              <span className="inline-flex items-center gap-1.5">
+                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-neon-green" />
+                PORT ST. LUCIE · FL
+              </span>
+              <span className="text-neon-yellow">15% OFF 2ND ORDER</span>
+            </span>
           </div>
         </div>
 
-        <div aria-hidden="true" className="bg-vice h-px w-full" />
+        {/* Bar */}
+        <div className="glass rounded-2xl">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2 px-3 py-2 lg:flex-nowrap lg:gap-2 lg:py-0 lg:h-[68px]">
+            {/* logo block */}
+            <Link
+              href="/"
+              className="order-1 flex shrink-0 items-center gap-2"
+              aria-label={`${site.name} home`}
+            >
+              <Image
+                src="/brand/logo.png"
+                alt={`${site.name} logo`}
+                width={72}
+                height={48}
+                priority
+                className="h-10 w-auto lg:h-11"
+              />
+              <span className="font-heading text-text-1 hidden text-sm tracking-[0.14em] uppercase sm:inline">
+                CHARLY&apos;S<span className="text-neon-pink">{"//"}</span>CS
+              </span>
+            </Link>
+
+            {/* divider desktop */}
+            <span aria-hidden="true" className="order-1 hidden h-8 w-px bg-[var(--glass-border)] lg:block" />
+
+            {/* desktop primary nav */}
+            <nav
+              aria-label="Primary"
+              className="order-3 hidden basis-full items-center justify-center gap-1 lg:order-2 lg:flex lg:basis-auto lg:flex-1"
+            >
+              {primaryNav.map((item, i) => renderNavLink(item, i))}
+            </nav>
+
+            {/* right controls */}
+            <div className="order-2 ml-auto flex items-center gap-2 lg:order-3 lg:ml-0">
+              {signedIn && !loading ? <CartLink count={cartCount} /> : null}
+              {/* Design Your Own CTA */}
+              <Link
+                href="/#design"
+                transitionTypes={["nav-forward"]}
+                className="bg-neon-pink text-bg-0 focus-visible:ring-neon-cyan clip-corners hidden items-center px-4 py-2 text-sm font-semibold transition-transform duration-150 hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:outline-none lg:inline-flex"
+              >
+                Design Your Own
+                <span aria-hidden="true" className="ml-1">
+                  →
+                </span>
+              </Link>
+              <Link
+                href="/#design"
+                transitionTypes={["nav-forward"]}
+                aria-label="Design Your Own"
+                data-testid="design-cta-compact"
+                className="bg-neon-pink text-bg-0 focus-visible:ring-neon-cyan clip-corners-sm inline-flex h-11 items-center px-3 text-xs font-semibold transition-transform duration-150 hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:outline-none lg:hidden"
+              >
+                Design
+                <span aria-hidden="true" className="ml-1">
+                  →
+                </span>
+              </Link>
+
+              <button
+                ref={buttonRef}
+                type="button"
+                data-testid="menu-button"
+                className="glass-chip focus-visible:ring-neon-cyan relative inline-flex h-11 w-11 items-center justify-center rounded-xl transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                aria-expanded={open}
+                aria-controls="site-menu"
+                aria-label={menuButtonLabel}
+                onClick={() => setOpen((value) => !value)}
+              >
+                {user && !loading ? (
+                  <span
+                    aria-hidden="true"
+                    data-testid="menu-member-dot"
+                    className="bg-neon-cyan shadow-glow-cyan absolute top-1.5 right-1.5 h-2 w-2 rounded-full"
+                  />
+                ) : null}
+                <span aria-hidden="true" className="flex flex-col gap-1.5">
+                  <span
+                    className={`block h-0.5 w-5 bg-current transition-transform duration-150 ${
+                      open ? "translate-y-2 rotate-45" : ""
+                    }`}
+                  />
+                  <span
+                    className={`block h-0.5 w-3 bg-current transition-opacity duration-150 ${
+                      open ? "opacity-0" : "opacity-100"
+                    }`}
+                  />
+                  <span
+                    className={`block h-0.5 w-5 bg-current transition-transform duration-150 ${
+                      open ? "-translate-y-2 -rotate-45" : ""
+                    }`}
+                  />
+                </span>
+              </button>
+            </div>
+
+            {/* phone page row */}
+            <div
+              className={`order-3 basis-full overflow-hidden transition-all duration-200 ease-[var(--ease-out-neon)] lg:hidden ${
+                pageRowVisible ? "visible max-h-12 opacity-100" : "invisible max-h-0 opacity-0"
+              }`}
+            >
+              <div className="border-[var(--glass-border)] -mx-3 border-t px-3 pt-2">
+                <nav
+                  aria-label="Primary"
+                  className={`flex items-center gap-1 overflow-x-auto pb-1 [scroll-snap-type:x_mandatory] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
+                    pageRowVisible ? "visible" : "invisible"
+                  }`}
+                >
+                  {primaryNav.map((item, i) => (
+                    <span key={item.href} className="shrink-0 [scroll-snap-align:start]">
+                      {renderNavLink(item, i)}
+                    </span>
+                  ))}
+                </nav>
+              </div>
+            </div>
+          </div>
+        </div>
       </header>
 
-      {/* Site menu: slides in from the right at every screen size. It lives outside <header> on
-          purpose: the header's backdrop-blur makes it the containing block for fixed children,
-          which squeezed the menu into the 64px header bar. */}
+      {/* Site menu drawer */}
       <div
         className={`fixed inset-0 z-[60] overflow-hidden ${open ? "pointer-events-auto" : "pointer-events-none"}`}
         aria-hidden={!open}
@@ -303,15 +437,15 @@ export function SiteHeader() {
           tabIndex={-1}
           data-open={open || undefined}
           style={{ viewTransitionName: "site-menu" }}
-          className={`bg-bg-1 shadow-glow-cyan absolute inset-y-0 right-0 flex w-[88vw] max-w-sm flex-col overflow-y-auto transition-transform duration-200 motion-reduce:transition-none ${
+          className={`glass absolute inset-y-0 right-0 flex w-[88vw] max-w-sm flex-col overflow-y-auto transition-transform duration-200 motion-reduce:transition-none ${
             open ? "translate-x-0" : "translate-x-full"
           }`}
         >
-          <div className="border-border flex items-center justify-between border-b px-5 py-4">
-            <span className="font-heading text-text-1 text-sm tracking-widest uppercase">Menu</span>
+          <div className="border-[var(--glass-border)] flex items-center justify-between border-b px-5 py-4">
+            <span className="font-mono text-neon-cyan text-sm tracking-widest uppercase">[ MENU ]</span>
             <button
               type="button"
-              className="text-text-2 hover:bg-bg-2 hover:text-text-1 focus-visible:ring-neon-cyan inline-flex h-10 w-10 items-center justify-center rounded-md focus-visible:ring-2 focus-visible:outline-none"
+              className="glass-chip focus-visible:ring-neon-cyan inline-flex h-11 w-11 items-center justify-center rounded-xl focus-visible:ring-2 focus-visible:outline-none"
               aria-label="Close menu"
               onClick={() => setOpen(false)}
             >

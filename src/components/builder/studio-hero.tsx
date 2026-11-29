@@ -41,7 +41,7 @@ export function StudioHero({
   className?: string;
 }) {
   return (
-    <section id={id} className={cn("border-border relative isolate scroll-mt-16 overflow-hidden border-b", className)}>
+    <section id={id} className={cn("border-border relative isolate scroll-mt-[var(--header-h)] overflow-hidden border-b", className)}>
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <div className="bg-studio-hero absolute inset-0" />
         {/* Sunset disc with the reference's scanline cuts. */}

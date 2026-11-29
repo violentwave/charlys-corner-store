@@ -6,12 +6,14 @@ import { expect, test, type Page } from "@playwright/test";
  * pad, More menu). The canvas must never leave the screen while designing.
  */
 
-/** The site header is h-16 (64px); the sticky canvas must sit under it, fully on screen. */
+/** The sticky canvas must sit under the site header, fully on screen. */
 const mobileOnly = () => test.skip(test.info().project.name !== "mobile-360", "mobile-360 only");
 async function expectCanvasOnScreen(page: Page) {
   const box = await page.getByTestId("builder-canvas").boundingBox();
   expect(box, "canvas is rendered").not.toBeNull();
-  expect(box!.y).toBeGreaterThanOrEqual(63.5);
+  const header = await page.getByRole("banner").boundingBox();
+  const headerBottom = header ? header.y + header.height : 64;
+  expect(box!.y).toBeGreaterThanOrEqual(headerBottom - 2);
   expect(box!.y + box!.height).toBeLessThanOrEqual(page.viewportSize()!.height + 0.5);
 }
 
