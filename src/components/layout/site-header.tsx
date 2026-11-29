@@ -230,7 +230,14 @@ export function SiteHeader() {
   // Re-publish on every render so --header-h never goes stale.
   useLayoutEffect(() => {
     const el = headerRef.current;
-    if (el) document.documentElement.style.setProperty("--header-h", `${el.getBoundingClientRect().height}px`);
+    if (!el) return;
+    const publish = () => {
+      document.documentElement.style.setProperty("--header-h", `${el.getBoundingClientRect().height}px`);
+    };
+    publish();
+    // Re-measure after the collapse transition finishes.
+    const t = setTimeout(publish, 250);
+    return () => clearTimeout(t);
   });
 
   // Collapse on scroll.

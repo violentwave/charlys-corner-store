@@ -927,7 +927,7 @@ export const GarmentStage = forwardRef<GarmentStageHandle, GarmentStageProps>(fu
           P51-1) with 44px targets — a bottom bar covered the hem and the print areas near it.
           Phones switch sides from the Side tool tab; undo/redo live in More. */}
       <div className="border-border bg-bg-0/80 lg:bg-bg-1/95 absolute top-2 left-2 z-10 flex items-center gap-1 rounded-full border p-1 backdrop-blur-sm lg:top-auto lg:right-2 lg:bottom-2 lg:justify-between lg:rounded-xl lg:shadow-[var(--glow-panel)]">
-        <div role="group" aria-label="Canvas zoom" className="flex items-center gap-0.5">
+        <div role="group" aria-label="Canvas zoom" className="pointer-events-auto flex items-center gap-0.5">
           <button
             type="button"
             data-testid="canvas-zoom-out"
