@@ -304,7 +304,7 @@ export function SiteHeader() {
         <div className="glass rounded-2xl">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2 px-3 py-2 lg:h-[68px] lg:flex-nowrap lg:gap-2 lg:py-0">
             {/* logo block */}
-            <Link href="/" className="order-1 flex shrink-0 items-center gap-2" aria-label={`${site.name} home`}>
+            <Link href="/" className="order-1 flex shrink-0 items-center gap-2" aria-label={`${site.name} // CS home`}>
               <Image
                 src="/brand/logo.png"
                 alt={site.name}
