@@ -305,14 +305,7 @@ export function SiteHeader() {
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2 px-3 py-2 lg:h-[68px] lg:flex-nowrap lg:gap-2 lg:py-0">
             {/* logo block */}
             <Link href="/" className="order-1 flex shrink-0 items-center gap-2" aria-label={`${site.name} home`}>
-              <Image
-                src="/brand/logo.png"
-                alt={`${site.name} logo`}
-                width={72}
-                height={48}
-                priority
-                className="h-10 w-auto lg:h-11"
-              />
+              <Image src="/brand/logo.png" alt="" width={72} height={48} priority className="h-10 w-auto lg:h-11" />
               <span
                 aria-hidden="true"
                 className="font-heading text-text-1 hidden text-sm tracking-[0.14em] uppercase sm:inline"

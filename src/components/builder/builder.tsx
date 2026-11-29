@@ -892,7 +892,13 @@ export function Builder() {
      the flow everywhere, and inside the mobile tool shell on step 3 (the flow copy is
      display:none there — one visible instance per size). */
   const stepProgress = (
-    <div className="border-border bg-bg-1/90 overflow-hidden rounded-xl border" data-testid="builder-progress">
+    <div
+      className={cn(
+        "border-border bg-bg-1/90 overflow-hidden rounded-xl border",
+        mobileStep3 && "scroll-mt-[calc(var(--header-h)+var(--canvas-h)+1rem)]",
+      )}
+      data-testid="builder-progress"
+    >
       <div className="flex items-center gap-2 p-2">
         <ol className="flex min-w-0 flex-1 items-center gap-1" aria-label="Builder steps">
           {STEPS.map(({ id, label }) => {
