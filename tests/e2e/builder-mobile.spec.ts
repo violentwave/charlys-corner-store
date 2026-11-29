@@ -154,3 +154,30 @@ test("no horizontal overflow with layers, zoom and every tab open", async ({ pag
     .poll(() => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth))
     .toBeLessThanOrEqual(0);
 });
+
+test("phones: the zoom pill sits in the canvas's top corner, never over the hem, with 44px targets", async ({
+  page,
+}) => {
+  mobileOnly();
+  await openDesignStep(page);
+  const stage = await page.locator("[data-testid='builder-canvas'] canvas").first().boundingBox();
+  expect(stage).not.toBeNull();
+  for (const id of ["canvas-zoom-out", "canvas-zoom-fit", "canvas-zoom-in"]) {
+    const button = page.getByTestId(id);
+    const box = await button.boundingBox();
+    expect(box, id).not.toBeNull();
+    expect(box!.height, id).toBeGreaterThanOrEqual(44);
+    // Top corner (empty template background), not the lower part of the garment.
+    expect(box!.y + box!.height, id).toBeLessThanOrEqual(stage!.y + stage!.height * 0.25);
+    // Really tappable: the button is what's under its own centre (not clipped or covered).
+    const hit = await button.evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      return !!top && el.contains(top);
+    });
+    expect(hit, id).toBe(true);
+  }
+  // Sides switch from the Side tool tab on phones; undo/redo live in More.
+  await expect(page.getByTestId("canvas-view-front")).toBeHidden();
+  await expect(page.getByTestId("canvas-undo")).toBeHidden();
+});

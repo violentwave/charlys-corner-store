@@ -922,8 +922,11 @@ export const GarmentStage = forwardRef<GarmentStageHandle, GarmentStageProps>(fu
         </div>
       ) : null}
       {/* Canvas toolbar (P51-1 zoom, P52-2b shell): − / level / Fit / + on the left, the
-          side pill in the middle, undo/redo on the right (desktop; phones keep them in More). */}
-      <div className="border-border bg-bg-1/95 absolute inset-x-2 bottom-2 z-10 flex items-center justify-between gap-1 rounded-xl border p-1 shadow-[var(--glow-panel)] backdrop-blur-sm">
+          side pill in the middle, undo/redo on the right (desktop). Phones: only the zoom group,
+          as a compact pill in the top-left corner (empty background on every template, as in
+          P51-1) with 44px targets — a bottom bar covered the hem and the print areas near it.
+          Phones switch sides from the Side tool tab; undo/redo live in More. */}
+      <div className="border-border bg-bg-0/80 lg:bg-bg-1/95 absolute top-2 left-2 z-10 flex items-center gap-1 rounded-full border p-1 backdrop-blur-sm lg:top-auto lg:right-2 lg:bottom-2 lg:justify-between lg:rounded-xl lg:shadow-[var(--glow-panel)]">
         <div role="group" aria-label="Canvas zoom" className="flex items-center gap-0.5">
           <button
             type="button"
@@ -931,7 +934,7 @@ export const GarmentStage = forwardRef<GarmentStageHandle, GarmentStageProps>(fu
             aria-label="Zoom out"
             disabled={zoom <= 1}
             onClick={() => zoomStep(-1)}
-            className="text-text-1 hover:bg-bg-2 focus-visible:ring-neon-cyan inline-flex h-9 w-9 items-center justify-center rounded-lg text-base transition-colors focus-visible:ring-2 focus-visible:outline-none disabled:opacity-40"
+            className="text-text-1 hover:bg-bg-2 focus-visible:ring-neon-cyan inline-flex h-11 w-11 items-center justify-center rounded-full text-base transition-colors focus-visible:ring-2 focus-visible:outline-none disabled:opacity-40 lg:h-9 lg:w-9 lg:rounded-lg"
           >
             <span aria-hidden="true">−</span>
           </button>
@@ -947,7 +950,7 @@ export const GarmentStage = forwardRef<GarmentStageHandle, GarmentStageProps>(fu
             data-testid="canvas-zoom-fit"
             aria-label="Fit the whole garment at 1×"
             onClick={zoomFit}
-            className="text-text-1 hover:bg-bg-2 focus-visible:ring-neon-cyan inline-flex h-9 items-center justify-center gap-1.5 rounded-lg px-2 text-[11px] font-semibold transition-colors focus-visible:ring-2 focus-visible:outline-none"
+            className="text-text-1 hover:bg-bg-2 focus-visible:ring-neon-cyan inline-flex h-11 items-center justify-center gap-1.5 rounded-full px-2 text-[11px] font-semibold transition-colors focus-visible:ring-2 focus-visible:outline-none lg:h-9 lg:rounded-lg"
           >
             <FitIcon className="h-3.5 w-3.5" />
             Fit
@@ -958,14 +961,18 @@ export const GarmentStage = forwardRef<GarmentStageHandle, GarmentStageProps>(fu
             aria-label="Zoom in"
             disabled={zoom >= 3}
             onClick={() => zoomStep(1)}
-            className="text-text-1 hover:bg-bg-2 focus-visible:ring-neon-cyan inline-flex h-9 w-9 items-center justify-center rounded-lg text-base transition-colors focus-visible:ring-2 focus-visible:outline-none disabled:opacity-40"
+            className="text-text-1 hover:bg-bg-2 focus-visible:ring-neon-cyan inline-flex h-11 w-11 items-center justify-center rounded-full text-base transition-colors focus-visible:ring-2 focus-visible:outline-none disabled:opacity-40 lg:h-9 lg:w-9 lg:rounded-lg"
           >
             <span aria-hidden="true">+</span>
           </button>
         </div>
 
         {views && views.length > 1 && onViewChange ? (
-          <div role="group" aria-label="Canvas side" className="bg-bg-3 flex items-center gap-0.5 rounded-lg p-0.5">
+          <div
+            role="group"
+            aria-label="Canvas side"
+            className="bg-bg-3 hidden items-center gap-0.5 rounded-lg p-0.5 lg:flex"
+          >
             {views.map((v) => (
               <button
                 key={v.id}
@@ -983,7 +990,7 @@ export const GarmentStage = forwardRef<GarmentStageHandle, GarmentStageProps>(fu
             ))}
           </div>
         ) : (
-          <span />
+          <span className="hidden lg:block" />
         )}
 
         <div className="hidden items-center gap-0.5 lg:flex">
@@ -993,7 +1000,7 @@ export const GarmentStage = forwardRef<GarmentStageHandle, GarmentStageProps>(fu
             aria-label="Undo"
             disabled={!canUndo}
             onClick={() => onUndo?.()}
-            className="text-text-2 hover:bg-bg-2 hover:text-text-1 focus-visible:ring-neon-cyan inline-flex h-9 w-9 items-center justify-center rounded-lg transition-colors focus-visible:ring-2 focus-visible:outline-none disabled:opacity-40"
+            className="text-text-2 hover:bg-bg-2 hover:text-text-1 focus-visible:ring-neon-cyan inline-flex h-11 w-11 items-center justify-center rounded-full transition-colors focus-visible:ring-2 focus-visible:outline-none disabled:opacity-40 lg:h-9 lg:w-9 lg:rounded-lg"
           >
             <UndoIcon className="h-4 w-4" />
           </button>
@@ -1003,7 +1010,7 @@ export const GarmentStage = forwardRef<GarmentStageHandle, GarmentStageProps>(fu
             aria-label="Redo"
             disabled={!canRedo}
             onClick={() => onRedo?.()}
-            className="text-text-2 hover:bg-bg-2 hover:text-text-1 focus-visible:ring-neon-cyan inline-flex h-9 w-9 items-center justify-center rounded-lg transition-colors focus-visible:ring-2 focus-visible:outline-none disabled:opacity-40"
+            className="text-text-2 hover:bg-bg-2 hover:text-text-1 focus-visible:ring-neon-cyan inline-flex h-11 w-11 items-center justify-center rounded-full transition-colors focus-visible:ring-2 focus-visible:outline-none disabled:opacity-40 lg:h-9 lg:w-9 lg:rounded-lg"
           >
             <RedoIcon className="h-4 w-4" />
           </button>
