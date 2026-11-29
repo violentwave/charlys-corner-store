@@ -313,7 +313,10 @@ export function SiteHeader() {
                 priority
                 className="h-10 w-auto lg:h-11"
               />
-              <span className="font-heading text-text-1 hidden text-sm tracking-[0.14em] uppercase sm:inline">
+              <span
+                aria-hidden="true"
+                className="font-heading text-text-1 hidden text-sm tracking-[0.14em] uppercase sm:inline"
+              >
                 CHARLY&apos;S<span className="text-neon-pink">{"//"}</span>CS
               </span>
             </Link>
