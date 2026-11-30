@@ -8,16 +8,26 @@ import { Section } from "@/components/sections/section";
 import { ContactForm } from "@/components/forms/contact-form";
 import { PageTransition } from "@/components/layout/page-transition";
 import { about } from "@/content/about";
+import { breadcrumbJsonLd, jsonLdScript } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About",
   description: `The story behind ${site.name}: custom tees, hats, hoodies, and promo products in ${site.city}, ${site.region}.`,
+  alternates: { canonical: "/about" },
+  openGraph: {
+    title: `About ${site.name}`,
+    description: `The story behind ${site.name}: custom tees, hats, hoodies, and promo products in ${site.city}, ${site.region}.`,
+  },
 };
 
 export default function AboutPage() {
   return (
     <PageTransition>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdScript(breadcrumbJsonLd([{ name: "About", href: "/about" }])) }}
+      />
       <Section>
         <PageHeader eyebrow="Our story" title={about.headline} />
         <div className="text-text-2 mt-8 flex max-w-2xl flex-col gap-4">

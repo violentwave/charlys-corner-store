@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { ComingSoon } from "@/components/neon/coming-soon";
 import { PageTransition } from "@/components/layout/page-transition";
 
-export const metadata: Metadata = { title: "Shop" };
+export const metadata: Metadata = { title: "Shop", robots: { index: false, follow: false } };
 
 export default function ShopPage() {
   return (

@@ -119,7 +119,7 @@ Each page prompt is shipped by the agent (Ship section); Claude reviews every me
 
 ## Phase 6: SEO, analytics, launch
 
-- [ ] Metadata, OG images, sitemap, robots, JSON-LD (LocalBusiness, Product, FAQ, Breadcrumb)
+- [x] Metadata, OG images, sitemap, robots, JSON-LD (LocalBusiness, FAQ, Breadcrumb; Product waits for the shop)
 - [ ] City/service landing pages (Brief §2.4)
 - [ ] Analytics: GA4 behind our own cookie banner (Consent Mode v2, decision 2026-11-29) + builder funnel events; Search Console
 - [ ] Accessibility audit (axe + manual keyboard pass); Lighthouse targets
