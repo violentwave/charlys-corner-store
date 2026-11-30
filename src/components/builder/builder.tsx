@@ -1057,7 +1057,7 @@ export function Builder() {
           </span>
         </div>
         <div className={cn("flex flex-col gap-2", mobileStep3 ? "p-0" : "p-2")}>
-          <div className={mobileStep3 ? "pointer-events-none" : undefined}>
+          <div className={mobileStep3 ? "pointer-events-auto" : undefined}>
             <GarmentStage
               ref={stageRef}
               garmentName={garment.name}
