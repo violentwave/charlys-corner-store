@@ -10,7 +10,7 @@
 - [x] `opencode.json` + `AGENTS.md` so opencode loads the project rules
 - [x] Local folder linked to the repo; opencode running
 - [x] Global git identity on Logan's machine
-- [ ] pnpm on Logan's machine (see `07-WORKFLOW.md` → Local setup; corepack isn't bundled with his Node, use `npm i -g pnpm --prefix ~/.local`)
+- [x] pnpm on Logan's machine (see `07-WORKFLOW.md` → Local setup; corepack isn't bundled with his Node, use `npm i -g pnpm --prefix ~/.local`)
 - [x] Claude GitHub App installed; CI green on `main`
 - [ ] Hosting decided: **Render** (see `02` → Hosting and portability). Re-check Render pricing and Hobby workspace terms, then open the account **in the owner's name** (his email and card)
 - [ ] `render.yaml` blueprint (Node web service + Postgres) and a Render service linked to the repo, auto-deploy from `main`; PR preview deploys if the plan includes them
@@ -45,7 +45,7 @@ Each page prompt is shipped by the agent (Ship section); Claude reviews every me
 - [x] **File storage decided: Cloudflare R2** (Decision Log 2026-11-24)
 - [x] Contact, About custom-order, and Home survey forms submit for real: server actions, Turnstile, rate limits, DB rows, owner notification + customer confirmation emails (prompt P3-1)
 - [x] `/upload` (existing-order artwork) and quote form with artwork upload (prompt P3-2)
-- [ ] Owner can open uploaded files from the notification email (7-day signed links); longer-term admin view is v2
+- [x] Owner can open uploaded files from the notification email (7-day signed links); longer-term admin view is v2
 
 ## Phase 4: Mockup builder (flagship)
 
@@ -110,18 +110,18 @@ Each page prompt is shipped by the agent (Ship section); Claude reviews every me
 - [x] Payments provider decision: Square, hosted payment links (see `02` decision log)
 - [x] Square foundation (Claude): env config, plain-fetch client, sandbox; quote → payment link from the owner's order email; webhook (signature-checked) → paid status + coupon unlock; tests against the sandbox
 - [x] Saved cards (Claude): Web Payments SDK "Add a card" (consent), Cards API, pay with a saved card; remove card
-- [ ] Billing UI (opencode): Pay now in order tracking, guest pay page from the email, saved cards in Account, receipts
+- [x] Billing UI (opencode): Pay now in order tracking, guest pay page from the email, saved cards in Account, receipts ("Payment received" email + Square's receipt)
 - [ ] Catalog import of the 9 current products + variants (Square catalog)
 - [ ] `/shop` grid (hover image swap), product pages, cart, checkout
 - [ ] Memorial/fundraiser collection with donation note
-- [ ] Order webhook → `orders` table → unlock 2nd-order coupon → "your 15% is unlocked" email
-- [ ] Coupon redemption and enforcement (rules already in `src/lib/coupons.ts`)
+- [x] Order webhook → `orders` table → unlock 2nd-order coupon → "your 15% is unlocked" email (custom orders; `markOrderPaid`)
+- [ ] Coupon redemption and enforcement (rules already in `src/lib/coupons.ts`): done for custom orders (`priceOrder` applies it, redeemed when paid); shop checkout still to do
 
 ## Phase 6: SEO, analytics, launch
 
 - [ ] Metadata, OG images, sitemap, robots, JSON-LD (LocalBusiness, Product, FAQ, Breadcrumb)
 - [ ] City/service landing pages (Brief §2.4)
-- [ ] Analytics + builder funnel events; Search Console
+- [ ] Analytics: GA4 behind our own cookie banner (Consent Mode v2, decision 2026-11-29) + builder funnel events; Search Console
 - [ ] Accessibility audit (axe + manual keyboard pass); Lighthouse targets
 - [ ] R2 lifecycle rule on the production bucket ("delete-mockups-30-days"): delete objects under `mockups/` after 30 days (`src/lib/retention.ts`); nothing on `orders/`, `uploads/`, `quotes/`
 - [ ] R2 bucket CORS: allow `GET` from the site origin (the /design restore link fetches the original artwork from a signed R2 URL in the browser); MinIO allows it locally by default
