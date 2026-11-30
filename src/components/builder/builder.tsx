@@ -1043,7 +1043,7 @@ export function Builder() {
           // Fixed keeps the canvas on screen for the whole step; content scrolls under it.
           // The panel chrome (header + padding) is desktop-only so --canvas-h stays exact.
           mobileStep3 &&
-            "bg-bg-0 pointer-events-none fixed inset-x-0 top-[var(--header-h)] z-30 gap-2 rounded-none border-0 pb-4 shadow-none",
+            "bg-bg-0 fixed inset-x-0 top-[var(--header-h)] z-30 gap-2 rounded-none border-0 pb-4 shadow-none",
         )}
       >
         {/* Canvas panel head (P52-2b): LIVE PREVIEW + the current side. */}
@@ -1057,7 +1057,7 @@ export function Builder() {
           </span>
         </div>
         <div className={cn("flex flex-col gap-2", mobileStep3 ? "p-0" : "p-2")}>
-          <div className={mobileStep3 ? "pointer-events-none" : undefined}>
+          <div className={mobileStep3 ? "pointer-events-auto" : undefined}>
             <GarmentStage
               ref={stageRef}
               garmentName={garment.name}
