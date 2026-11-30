@@ -230,6 +230,18 @@
 /* so with reduce nothing is defined and content swaps instantly.      */
 /* ------------------------------------------------------------------ */
 
+/*
+ * No scroll anchoring (P53-1 fix): the sticky header changes height as it collapses, and
+ * the browser's anchoring correction would show up as a scroll, which the header reads as
+ * "scrolling up" and expands again: a feedback loop. Images all have set sizes
+ * (next/image), so nothing else relies on anchoring. Chrome anchors through body too,
+ * so both need it.
+ */
+html,
+body {
+  overflow-anchor: none;
+}
+
 /* The overlay must never swallow clicks while a transition runs. */
 ::view-transition {
   pointer-events: none;

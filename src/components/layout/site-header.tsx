@@ -244,28 +244,65 @@ export function SiteHeader() {
     const publishHeaderH = () => {
       if (el) document.documentElement.style.setProperty("--header-h", `${el.getBoundingClientRect().height}px`);
     };
+    // Feedback-loop guard (P53-1 fix): the header is in the page flow, so collapsing or
+    // expanding it moves the content. If that movement were read as the visitor scrolling,
+    // the page row would flip back, resize the header again, and so on (it ping-ponged
+    // 78px <-> 126px hundreds of times a second on phones). So: no scroll anchoring
+    // (globals.css), and for HOLD ms after the header changes size we ignore scroll
+    // direction and then re-baseline from where the page settled.
+    const HOLD = 250;
     let raf = 0;
+    let holdUntil = 0;
+    let holdTimer = 0;
+    let state = { collapsed: false, row: true };
+    let holdFromY = 0;
+    // When the hold ends, re-check where the page settled: a scroll that landed inside the
+    // hold must still collapse/expand the header (direction is unknown, so position only).
+    const settle = () => {
+      const y = window.scrollY;
+      const moved = y - holdFromY; // anchoring is off, so this is the visitor's own scroll
+      lastY.current = y;
+      if (y <= 24) apply({ collapsed: false, row: true });
+      else if (moved < -8) apply({ collapsed: true, row: true });
+      else if (moved > 8 || !state.collapsed) apply({ collapsed: true, row: false });
+      publishHeaderH();
+    };
+    const apply = (next: { collapsed: boolean; row: boolean }) => {
+      if (next.collapsed === state.collapsed && next.row === state.row) return;
+      state = next;
+      holdFromY = window.scrollY;
+      holdUntil = performance.now() + HOLD;
+      window.clearTimeout(holdTimer);
+      holdTimer = window.setTimeout(settle, HOLD + 20);
+      setCollapsed(next.collapsed);
+      setPageRowVisible(next.row);
+    };
     const onScroll = () => {
       if (raf) return;
       raf = requestAnimationFrame(() => {
         raf = 0;
         const y = window.scrollY;
-        const delta = y - lastY.current;
-        if (y <= 24) {
-          setCollapsed(false);
-          setPageRowVisible(true);
-        } else {
-          setCollapsed(true);
-          if (delta > 0) setPageRowVisible(false);
-          else if (delta < -8) setPageRowVisible(true);
+        if (performance.now() < holdUntil) {
+          lastY.current = y;
+          publishHeaderH();
+          return;
         }
+        const delta = y - lastY.current;
+        if (y <= 24) apply({ collapsed: false, row: true });
+        else if (delta > 0) apply({ collapsed: true, row: false });
+        else if (delta < -8) apply({ collapsed: true, row: true });
+        else if (!state.collapsed) apply({ collapsed: true, row: false });
         lastY.current = y;
         publishHeaderH();
       });
     };
     lastY.current = window.scrollY;
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.clearTimeout(holdTimer);
+      if (raf) cancelAnimationFrame(raf);
+    };
   }, []);
 
   return (
