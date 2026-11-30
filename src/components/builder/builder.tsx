@@ -20,6 +20,7 @@ import { track } from "@/lib/analytics";
 import { MOCKUP_FILES_RETENTION_DAYS } from "@/lib/retention";
 import { Button } from "@/components/ui/button";
 import { toast } from "@/components/ui/toast";
+import { useHoldHeaderCompact } from "@/components/layout/header-compact";
 import { cn } from "@/lib/cn";
 import { CART_CHANGED_EVENT } from "@/lib/cart-events";
 import type { BrandKit } from "@/app/api/account/brand-kit/route";
@@ -451,8 +452,10 @@ export function Builder() {
 
   const mobileStep3 = step === 3 && !isDesktop;
 
-  // On mobile step 3, the canvas is fixed at the top; tell the browser (and Playwright)
-  // to leave room for it when scrolling elements into view.
+  // Phone step 3: the canvas is fixed under the header, so the header holds ONE (compact)
+  // height for the whole step (no strip, no show-on-scroll-up page row; P53-1 fix) and
+  // keyboard focus scrolls to just below the canvas (WCAG 2.4.11 focus not obscured).
+  useHoldHeaderCompact(mobileStep3);
   useEffect(() => {
     if (!mobileStep3) return;
     const prev = document.documentElement.style.scrollPaddingTop;
@@ -903,13 +906,7 @@ export function Builder() {
      the flow everywhere, and inside the mobile tool shell on step 3 (the flow copy is
      display:none there — one visible instance per size). */
   const stepProgress = (
-    <div
-      className={cn(
-        "border-border bg-bg-1/90 relative z-40 overflow-hidden rounded-xl border",
-        mobileStep3 && "scroll-mt-[calc(var(--header-h)+max(42svh,260px)+1rem)]",
-      )}
-      data-testid="builder-progress"
-    >
+    <div className="border-border bg-bg-1/90 overflow-hidden rounded-xl border" data-testid="builder-progress">
       <div className="flex items-center gap-2 p-2">
         <ol className="flex min-w-0 flex-1 items-center gap-1" aria-label="Builder steps">
           {STEPS.map(({ id, label }) => {
@@ -919,11 +916,7 @@ export function Builder() {
                 key={id}
                 // Phones: the other steps shrink to their number and the current one takes
                 // the room its label needs. From 401px up they share the row evenly.
-                className={cn(
-                  "min-w-0 flex-1",
-                  step !== id && "max-[400px]:flex-none",
-                  mobileStep3 && "scroll-mt-[calc(var(--header-h)+max(42svh,260px)+1rem)]",
-                )}
+                className={cn("min-w-0 flex-1", step !== id && "max-[400px]:flex-none")}
                 aria-current={step === id ? "step" : undefined}
               >
                 <button
@@ -932,7 +925,6 @@ export function Builder() {
                   aria-label={`Step ${id}: ${label}`}
                   className={cn(
                     "focus-visible:ring-neon-cyan flex min-h-11 w-full items-center gap-1.5 rounded-lg px-1 text-left text-[11px] font-semibold transition-colors duration-[var(--motion-fast)] focus-visible:ring-2 focus-visible:outline-none sm:text-xs",
-                    mobileStep3 && "scroll-mt-[calc(var(--header-h)+max(42svh,260px)+1rem)]",
                     step === id
                       ? "bg-studio-active text-text-1"
                       : done
@@ -1057,43 +1049,41 @@ export function Builder() {
           </span>
         </div>
         <div className={cn("flex flex-col gap-2", mobileStep3 ? "p-0" : "p-2")}>
-          <div className={mobileStep3 ? "pointer-events-auto" : undefined}>
-            <GarmentStage
-              ref={stageRef}
-              garmentName={garment.name}
-              view={activeView}
-              printAreaId={activeViewState.printArea}
-              colors={design.colors}
-              layers={activeViewState.layers}
-              selectedLayerId={activeViewState.selectedLayerId}
-              images={Object.fromEntries(files.map((f, i) => [i, f.img]))}
-              fitContainerHeight={mobileStep3}
-              emptyState={
-                step === 3
-                  ? {
-                      files: chooserFiles,
-                      onUse: useSameDesign,
-                      onUploadDifferent: () => void attemptUpload(),
-                    }
-                  : undefined
-              }
-              lockRatio={lockRatio}
-              onSelectLayer={(layerId) => dispatch({ type: "selectLayer", view: activeViewId, layerId })}
-              onTransformCommit={(layerId, transform) =>
-                dispatch({ type: "updateLayer", view: activeViewId, layerId, patch: { transform } })
-              }
-              onRemoveLayer={(layerId) => removeLayer(activeViewId, layerId)}
-              onDuplicateLayer={(layerId) => dispatch({ type: "duplicateLayer", view: activeViewId, layerId })}
-              onMoveLayer={(layerId, to) => dispatch({ type: "moveLayer", view: activeViewId, layerId, to })}
-              onCycleLayer={cycleLayer}
-              onUndo={undo}
-              onRedo={redo}
-              views={garment.views}
-              onViewChange={setRequestedView}
-              canUndo={canUndo}
-              canRedo={canRedo}
-            />
-          </div>
+          <GarmentStage
+            ref={stageRef}
+            garmentName={garment.name}
+            view={activeView}
+            printAreaId={activeViewState.printArea}
+            colors={design.colors}
+            layers={activeViewState.layers}
+            selectedLayerId={activeViewState.selectedLayerId}
+            images={Object.fromEntries(files.map((f, i) => [i, f.img]))}
+            fitContainerHeight={mobileStep3}
+            emptyState={
+              step === 3
+                ? {
+                    files: chooserFiles,
+                    onUse: useSameDesign,
+                    onUploadDifferent: () => void attemptUpload(),
+                  }
+                : undefined
+            }
+            lockRatio={lockRatio}
+            onSelectLayer={(layerId) => dispatch({ type: "selectLayer", view: activeViewId, layerId })}
+            onTransformCommit={(layerId, transform) =>
+              dispatch({ type: "updateLayer", view: activeViewId, layerId, patch: { transform } })
+            }
+            onRemoveLayer={(layerId) => removeLayer(activeViewId, layerId)}
+            onDuplicateLayer={(layerId) => dispatch({ type: "duplicateLayer", view: activeViewId, layerId })}
+            onMoveLayer={(layerId, to) => dispatch({ type: "moveLayer", view: activeViewId, layerId, to })}
+            onCycleLayer={cycleLayer}
+            onUndo={undo}
+            onRedo={redo}
+            views={garment.views}
+            onViewChange={setRequestedView}
+            canUndo={canUndo}
+            canRedo={canRedo}
+          />
           <p className={cn("text-text-3 text-xs", mobileStep3 && "sr-only")}>
             Preview on a neutral studio background — the exported mockup is exactly what we print.
           </p>
@@ -1121,7 +1111,7 @@ export function Builder() {
           "flex min-w-0 flex-col gap-4",
           // Mobile step 3: goStep's scrollIntoView must land the panel below the sticky
           // canvas + tabs, not at the viewport top (which the sticky canvas covers).
-          mobileStep3 && "scroll-mt-[calc(var(--header-h)+max(42svh,260px)+1rem)]",
+          mobileStep3 && "scroll-mt-[calc(var(--header-h)+var(--canvas-h)+1rem)]",
           // Desktop step 1: the panel is exactly as tall as the preview; the garment list
           // scrolls inside it (Logan, 2026-11-26). h-0 + min-h-full = "the row's height".
           step === 1 && !success && "lg:h-0 lg:min-h-full lg:self-stretch",

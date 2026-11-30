@@ -14,6 +14,7 @@ import {
 } from "react";
 
 import { CartLink } from "@/components/layout/cart-link";
+import { HEADER_COMPACT_EVENT, headerCompactHeld } from "@/components/layout/header-compact";
 import { jumpToSection } from "@/components/layout/section-scroll";
 import { useSession } from "@/components/layout/session";
 import { SiteMenu } from "@/components/layout/site-menu";
@@ -41,6 +42,16 @@ export function SiteHeader() {
   // Collapse state for the status strip + phone page row.
   const [collapsed, setCollapsed] = useState(false);
   const [pageRowVisible, setPageRowVisible] = useState(true);
+  // Held by the builder on phone step 3 (fixed canvas under the header): bar only, one height.
+  const [compactHeld, setCompactHeld] = useState(false);
+  useEffect(() => {
+    const sync = () => setCompactHeld(headerCompactHeld());
+    sync();
+    window.addEventListener(HEADER_COMPACT_EVENT, sync);
+    return () => window.removeEventListener(HEADER_COMPACT_EVENT, sync);
+  }, []);
+  const stripShown = !collapsed && !compactHeld;
+  const pageRowShown = pageRowVisible && !compactHeld;
   const lastY = useRef(0);
 
   const isHome = pathname === "/";
@@ -227,19 +238,6 @@ export function SiteHeader() {
     return () => ro.disconnect();
   }, []);
 
-  // Re-publish on every render so --header-h never goes stale.
-  useLayoutEffect(() => {
-    const el = headerRef.current;
-    if (!el) return;
-    const publish = () => {
-      document.documentElement.style.setProperty("--header-h", `${el.getBoundingClientRect().height}px`);
-    };
-    publish();
-    // Re-measure after the collapse transition finishes.
-    const t = setTimeout(publish, 250);
-    return () => clearTimeout(t);
-  });
-
   // Collapse on scroll.
   useLayoutEffect(() => {
     const el = headerRef.current;
@@ -281,7 +279,7 @@ export function SiteHeader() {
         <div
           data-testid="status-strip"
           className={`flex justify-center overflow-hidden transition-all duration-200 ease-[var(--ease-out-neon)] sm:justify-start ${
-            collapsed ? "invisible max-h-0 opacity-0" : "visible max-h-12 opacity-100"
+            stripShown ? "visible max-h-12 opacity-100" : "invisible max-h-0 opacity-0"
           }`}
         >
           <div className="glass-chip text-text-2 mb-2 inline-flex items-center gap-3 rounded-full px-3 py-1 font-mono text-[11px] tracking-[0.16em] uppercase">
@@ -406,14 +404,14 @@ export function SiteHeader() {
             {/* phone page row */}
             <div
               className={`order-3 basis-full overflow-hidden transition-all duration-200 ease-[var(--ease-out-neon)] lg:hidden ${
-                pageRowVisible ? "visible max-h-12 opacity-100" : "invisible max-h-0 opacity-0"
+                pageRowShown ? "visible max-h-12 opacity-100" : "invisible max-h-0 opacity-0"
               }`}
             >
               <div className="-mx-3 border-t border-[var(--glass-border)] px-3 pt-2">
                 <nav
                   aria-label="Primary"
                   className={`flex [scroll-snap-type:x_mandatory] [scrollbar-width:none] items-center gap-1 overflow-x-auto pb-1 [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden ${
-                    pageRowVisible ? "visible" : "invisible"
+                    pageRowShown ? "visible" : "invisible"
                   }`}
                 >
                   {primaryNav.map((item, i) => (

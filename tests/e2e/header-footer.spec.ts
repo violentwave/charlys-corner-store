@@ -37,13 +37,15 @@ test("--header-h equals header rendered height after load and scroll", async ({ 
   const header = page.getByRole("banner");
   const readHeaderH = () =>
     page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--header-h").trim());
-  const h1 = await header.boundingBox();
-  expect(h1).not.toBeNull();
-  expect(Math.round(parseFloat(await readHeaderH()))).toBe(Math.round(h1!.height));
+  // The collapse animates (200ms) and the ResizeObserver publishes after it: poll until
+  // --header-h matches the header's settled height instead of sampling mid-animation.
+  const matches = async () => {
+    const box = await header.boundingBox();
+    return box ? Math.abs(parseFloat(await readHeaderH()) - box.height) : Infinity;
+  };
+  await expect.poll(matches, { timeout: 5_000 }).toBeLessThanOrEqual(1);
   await scrollTo(page, 200);
-  const h2 = await header.boundingBox();
-  expect(h2).not.toBeNull();
-  expect(Math.round(parseFloat(await readHeaderH()))).toBe(Math.round(h2!.height));
+  await expect.poll(matches, { timeout: 5_000 }).toBeLessThanOrEqual(1);
 });
 
 test("mobile step 3: canvas top >= header bottom", async ({ page }) => {
@@ -125,4 +127,36 @@ test("axe: no serious/critical issues (best-effort)", async ({ page }) => {
     );
     expect(bad, `${path}: ${bad.map((b: { id: string }) => b.id).join(", ")}`).toHaveLength(0);
   }
+});
+
+test("phone step 3 holds the header compact: no strip, no page row, even on scroll up", async ({ page }) => {
+  mobileOnly();
+  await page.setExtraHTTPHeaders({ "x-forwarded-for": `203.0.113.${1 + Math.floor(Math.random() * 254)}` });
+  await page.request.post("/api/test/session", {
+    data: { email: `hf-hold-${Date.now()}-${test.info().workerIndex}@example.com` },
+  });
+  await page.goto("/design");
+  await expect(page.getByTestId("garment-picker")).toBeVisible({ timeout: 30_000 });
+  await page.getByRole("button", { name: "Step 3: Design" }).click();
+  await expect(page.getByTestId("artwork-controls")).toBeVisible();
+  const header = page.getByRole("banner");
+  await expect(page.getByTestId("status-strip")).toBeHidden();
+  await expect(page.getByRole("navigation", { name: /^primary$/i })).toBeHidden();
+  const before = (await header.boundingBox())!.height;
+  await page.evaluate(() => window.scrollBy(0, 300));
+  await page.waitForTimeout(150);
+  await page.evaluate(() => window.scrollBy(0, -200));
+  await page.waitForTimeout(400);
+  expect(Math.abs((await header.boundingBox())!.height - before)).toBeLessThanOrEqual(1);
+  // The canvas stays interactive on phones (dragging a layer must work).
+  const pe = await page.getByTestId("builder-canvas").evaluate((el) => {
+    for (let n: Element | null = el; n; n = n.parentElement)
+      if (getComputedStyle(n).pointerEvents === "none") return "none";
+    return "auto";
+  });
+  expect(pe).toBe("auto");
+  // Leaving step 3 releases the hold.
+  await page.getByRole("button", { name: "Step 1: Garment" }).click();
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect(page.getByTestId("status-strip")).toBeVisible();
 });
