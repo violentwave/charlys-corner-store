@@ -4,14 +4,14 @@ import { expect, test } from "@playwright/test";
 
 const desktopOnly = () => test.skip(test.info().project.name !== "desktop", "desktop only");
 
-test("sitemap lists exactly the six public URLs", async ({ request }) => {
+test("sitemap lists exactly the seven public URLs", async ({ request }) => {
   desktopOnly();
   const res = await request.get("/sitemap.xml");
   expect(res.status()).toBe(200);
   const xml = await res.text();
   const locs = xml.match(/<loc>(.*?)<\/loc>/g) ?? [];
-  expect(locs).toHaveLength(6);
-  for (const path of ["/", "/about", "/business", "/services", "/contact", "/faq"]) {
+  expect(locs).toHaveLength(7);
+  for (const path of ["/", "/about", "/business", "/services", "/contact", "/faq", "/privacy"]) {
     expect(xml).toContain(`<loc>https://charlyscornerstoreteesandapparel.com${path === "/" ? "/" : path}</loc>`);
   }
   // The shop stays out until it's a real shop.

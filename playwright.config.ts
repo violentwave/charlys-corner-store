@@ -4,6 +4,9 @@ const PORT = Number(process.env.PORT ?? 3000);
 
 export default defineConfig({
   testDir: "./tests/e2e",
+  // The consent suite runs against its own server (which sets a fake GA id) — see
+  // playwright.consent.config.ts and `pnpm e2e:consent`.
+  testIgnore: /consent\.spec\.ts/,
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,

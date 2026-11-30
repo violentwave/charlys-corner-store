@@ -31,8 +31,8 @@ const NOT_PUBLIC = [
 ];
 
 describe("PUBLIC_ROUTES", () => {
-  it("lists exactly the six indexable pages", () => {
-    expect(PUBLIC_ROUTES).toEqual(["/", "/about", "/business", "/services", "/contact", "/faq"]);
+  it("lists exactly the seven indexable pages", () => {
+    expect(PUBLIC_ROUTES).toEqual(["/", "/about", "/business", "/services", "/contact", "/faq", "/privacy"]);
   });
   it("never contains an auth/cart/pay/account/styleguide route", () => {
     for (const route of PUBLIC_ROUTES) {

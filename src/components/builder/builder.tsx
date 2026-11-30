@@ -403,7 +403,7 @@ export function Builder() {
   }, []);
 
   useEffect(() => {
-    if (step === 4 && !success) track("gate_viewed", { garment: design.garment });
+    if (step === 4 && !success) track("gate_viewed");
   }, [step, success, design.garment]);
 
   const plan = payloadPlan(design);
@@ -538,7 +538,7 @@ export function Builder() {
       });
     }
     dispatch({ type: "addImageLayer", view: activeViewId, input: { ...decoded, fileIndex } });
-    track("artwork_uploaded", { garment: design.garment, kind: decoded.kind });
+    track("artwork_uploaded", { view: activeViewId });
   };
 
   /** "Use the same design": an already-uploaded file becomes a layer on this side. */
@@ -609,7 +609,6 @@ export function Builder() {
         transform: initialTextTransform(DEFAULT_TEXT, DEFAULT_TEXT_FONT, 0, rect),
       },
     });
-    track("text_added", { garment: design.garment });
   };
 
   /**
@@ -719,11 +718,7 @@ export function Builder() {
         }
         return;
       }
-      track("gate_submitted", {
-        garment: design.garment,
-        intent,
-        views: payloadPlan(design).payload.views.length,
-      });
+      track("gate_submitted");
       const urls: Partial<Record<ViewId, string>> = {};
       for (const [view, blob] of Object.entries(built.upload.blobs)) {
         if (blob) urls[view as ViewId] = URL.createObjectURL(blob);
@@ -781,6 +776,7 @@ export function Builder() {
         setCartEditingId(null);
       }
       setCartState({ kind: "added", count: json.count, warning });
+      track("add_to_cart", { garment: design.garment });
       window.dispatchEvent(new Event(CART_CHANGED_EVENT));
     } catch {
       setCartState({ kind: "error", message: "Something went wrong. Please try again or email us." });

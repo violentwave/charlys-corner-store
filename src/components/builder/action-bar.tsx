@@ -132,6 +132,9 @@ export function MobileActionBar({
   return (
     <div
       data-testid="action-bar"
+      /* data-mobile-action-bar: the consent banner lifts above this bar instead of
+        covering its primary button (src/components/analytics/consent-banner.tsx). */
+      data-mobile-action-bar=""
       className="bg-bg-0/95 border-border fixed inset-x-0 bottom-0 z-40 border-t px-3 pt-2 [padding-bottom:max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur-md lg:hidden"
     >
       <div className="mx-auto flex max-w-xl items-center gap-2">

@@ -9,6 +9,8 @@ import "./globals.css";
 
 import { Suspense } from "react";
 
+import { Analytics } from "@/components/analytics/analytics";
+import { ConsentBanner } from "@/components/analytics/consent-banner";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { Toaster } from "@/components/ui/toast";
@@ -54,6 +56,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <Suspense fallback={null}>
           <SiteFooter />
+        </Suspense>
+        {/* GA4 + consent banner (P60-2): nothing renders without NEXT_PUBLIC_GA_MEASUREMENT_ID.
+            Suspense because both read the pathname (cacheComponents prerenders this layout). */}
+        <Suspense fallback={null}>
+          <Analytics />
+        </Suspense>
+        <Suspense fallback={null}>
+          <ConsentBanner />
         </Suspense>
         <Toaster />
       </body>
