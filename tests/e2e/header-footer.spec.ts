@@ -160,3 +160,46 @@ test("phone step 3 holds the header compact: no strip, no page row, even on scro
   await page.evaluate(() => window.scrollTo(0, 0));
   await expect(page.getByTestId("status-strip")).toBeVisible();
 });
+
+test("the collapsing header settles instead of ping-ponging (no scroll feedback loop)", async ({ page }) => {
+  mobileOnly();
+  await page.setExtraHTTPHeaders({ "x-forwarded-for": `203.0.113.${1 + Math.floor(Math.random() * 254)}` });
+  await page.request.post("/api/test/session", {
+    data: { email: `hf-loop-${Date.now()}-${test.info().workerIndex}@example.com` },
+  });
+  await page.goto("/design");
+  await expect(page.getByTestId("garment-picker")).toBeVisible({ timeout: 30_000 });
+  await page.getByTestId("garment-hoodie").click();
+  await page.getByTestId("garment-continue").click();
+  // Pick a color and wait for it: the builder saves its step to sessionStorage first.
+  const black = page.getByRole("group", { name: "Hoodie color" }).getByRole("button", { name: "Black", exact: true });
+  await black.click();
+  await expect(black).toHaveAttribute("aria-pressed", "true");
+  await page.reload();
+  await expect(page.getByRole("group", { name: "Hoodie color" })).toBeVisible({ timeout: 30_000 });
+  // Count header height changes for 2s after bringing the stepper into view. Before the fix
+  // the header flipped hundreds of times (the collapse moved the page, which read as a scroll).
+  await page.evaluate(() => {
+    const w = window as unknown as { __changes: number };
+    w.__changes = 0;
+    const hdr = document.querySelector("header")!;
+    let last = Math.round(hdr.getBoundingClientRect().height);
+    const t0 = performance.now();
+    const tick = () => {
+      const h = Math.round(hdr.getBoundingClientRect().height);
+      if (h !== last) {
+        w.__changes += 1;
+        last = h;
+      }
+      if (performance.now() - t0 < 2000) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+  await page.getByRole("button", { name: "Step 1: Garment" }).scrollIntoViewIfNeeded();
+  await page.waitForTimeout(2200);
+  const changes = await page.evaluate(() => (window as unknown as { __changes: number }).__changes);
+  // One collapse animation is ~10-15 frames of changing height; a loop is hundreds.
+  expect(changes).toBeLessThan(40);
+  await page.getByRole("button", { name: "Step 1: Garment" }).click({ timeout: 5_000 });
+  await expect(page.getByTestId("garment-hoodie")).toHaveAttribute("aria-pressed", "true");
+});
