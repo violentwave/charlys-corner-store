@@ -12,15 +12,17 @@ import { AboutSummary } from "@/components/sections/home/about-summary";
 import { ContactSummary } from "@/components/sections/home/contact-summary";
 import { Hero } from "@/components/neon/hero";
 import { PageTransition } from "@/components/layout/page-transition";
+import { pageOpenGraph } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   description: `Custom tees, hats, hoodies, and promo products in ${site.city}, ${site.region}. ${site.tagline}!`,
   alternates: { canonical: "/" },
-  openGraph: {
-    title: `Custom T-Shirts & Screen Printing in ${site.city}, ${site.region}`,
-    description: `Custom tees, hats, hoodies, and promo products in ${site.city}, ${site.region}. ${site.tagline}!`,
-  },
+  openGraph: pageOpenGraph(
+    "/",
+    `Custom T-Shirts & Screen Printing in ${site.city}, ${site.region}`,
+    `Custom tees, hats, hoodies, and promo products in ${site.city}, ${site.region}. ${site.tagline}!`,
+  ),
 };
 
 export default function Home() {

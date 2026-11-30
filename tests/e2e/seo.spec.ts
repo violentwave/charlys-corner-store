@@ -81,3 +81,15 @@ test("the OG image route serves a 1200x630 PNG", async ({ request }) => {
   expect(body.readUInt32BE(16)).toBe(1200);
   expect(body.readUInt32BE(20)).toBe(630);
 });
+
+test("every public page keeps the full Open Graph card (site name, url, image)", async ({ page }) => {
+  desktopOnly();
+  for (const path of ["/", "/about", "/business", "/services", "/contact", "/faq"]) {
+    await page.goto(path);
+    const og = (p: string) => page.locator(`meta[property="og:${p}"]`).first();
+    await expect(og("site_name"), path).toHaveAttribute("content", /Charly/);
+    await expect(og("type"), path).toHaveAttribute("content", "website");
+    await expect(og("url"), path).toHaveAttribute("content", new RegExp(`${path === "/" ? "/?" : path}$`));
+    await expect(og("image"), path).toHaveAttribute("content", /\/opengraph-image/);
+  }
+});

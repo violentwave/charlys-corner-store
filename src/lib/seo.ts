@@ -96,3 +96,29 @@ export function breadcrumbJsonLd(trail: readonly { name: string; href: string }[
     })),
   };
 }
+
+/** The site-wide share card (src/app/opengraph-image.tsx); size and alt kept in step with it. */
+export const OG_IMAGE = {
+  url: "/opengraph-image",
+  width: 1200,
+  height: 630,
+  type: "image/png",
+  alt: `${site.name} — custom tees, hats, hoodies and promo products in ${site.city}, ${site.region}`,
+} as const;
+
+/**
+ * Full Open Graph block for a page. Next replaces (doesn't merge) a parent's `openGraph`
+ * when a page sets its own, so every page goes through this to keep site_name, type,
+ * locale, url and the share image. Titles get the shop name unless they already have it.
+ */
+export function pageOpenGraph(path: string, title: string, description: string) {
+  return {
+    type: "website" as const,
+    siteName: site.name,
+    locale: "en_US",
+    url: path,
+    title: title.includes(site.name) ? title : `${title} | ${site.name}`,
+    description,
+    images: [OG_IMAGE],
+  };
+}

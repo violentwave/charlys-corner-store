@@ -5,17 +5,18 @@ import { Section } from "@/components/sections/section";
 import { ContactDetails } from "@/components/sections/contact-details";
 import { ContactForm } from "@/components/forms/contact-form";
 import { PageTransition } from "@/components/layout/page-transition";
-import { breadcrumbJsonLd, jsonLdScript } from "@/lib/seo";
+import { breadcrumbJsonLd, jsonLdScript, pageOpenGraph } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact",
   description: `Get in touch with ${site.name} in ${site.city}, ${site.region} for custom tees, hats, hoodies, and promo products.`,
   alternates: { canonical: "/contact" },
-  openGraph: {
-    title: `Contact ${site.name}`,
-    description: `Get in touch with ${site.name} in ${site.city}, ${site.region} for custom tees, hats, hoodies, and promo products.`,
-  },
+  openGraph: pageOpenGraph(
+    "/contact",
+    `Contact ${site.name}`,
+    `Get in touch with ${site.name} in ${site.city}, ${site.region} for custom tees, hats, hoodies, and promo products.`,
+  ),
 };
 
 export default function ContactPage() {
