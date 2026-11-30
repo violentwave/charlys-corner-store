@@ -20,6 +20,7 @@ import { track } from "@/lib/analytics";
 import { MOCKUP_FILES_RETENTION_DAYS } from "@/lib/retention";
 import { Button } from "@/components/ui/button";
 import { toast } from "@/components/ui/toast";
+import { useHoldHeaderCompact } from "@/components/layout/header-compact";
 import { cn } from "@/lib/cn";
 import { CART_CHANGED_EVENT } from "@/lib/cart-events";
 import type { BrandKit } from "@/app/api/account/brand-kit/route";
@@ -450,6 +451,19 @@ export function Builder() {
   }, []);
 
   const mobileStep3 = step === 3 && !isDesktop;
+
+  // Phone step 3: the canvas is fixed under the header, so the header holds ONE (compact)
+  // height for the whole step (no strip, no show-on-scroll-up page row; P53-1 fix) and
+  // keyboard focus scrolls to just below the canvas (WCAG 2.4.11 focus not obscured).
+  useHoldHeaderCompact(mobileStep3);
+  useEffect(() => {
+    if (!mobileStep3) return;
+    const prev = document.documentElement.style.scrollPaddingTop;
+    document.documentElement.style.scrollPaddingTop = "calc(var(--header-h) + max(42svh, 260px) + 1rem)";
+    return () => {
+      document.documentElement.style.scrollPaddingTop = prev;
+    };
+  }, [mobileStep3]);
 
   /** Validates + decodes an uploaded file into a new ArtworkFile entry. */
   const decodeUpload = async (selected: File): Promise<ArtworkFile | null> => {
@@ -1020,7 +1034,8 @@ export function Builder() {
           // its parent, so it unsticks exactly when the visitor reads the panel below.
           // Fixed keeps the canvas on screen for the whole step; content scrolls under it.
           // The panel chrome (header + padding) is desktop-only so --canvas-h stays exact.
-          mobileStep3 && "bg-bg-0 fixed inset-x-0 top-16 z-30 gap-2 rounded-none border-0 pb-4 shadow-none",
+          mobileStep3 &&
+            "bg-bg-0 fixed inset-x-0 top-[var(--header-h)] z-30 gap-2 rounded-none border-0 pb-4 shadow-none",
         )}
       >
         {/* Canvas panel head (P52-2b): LIVE PREVIEW + the current side. */}
@@ -1096,7 +1111,7 @@ export function Builder() {
           "flex min-w-0 flex-col gap-4",
           // Mobile step 3: goStep's scrollIntoView must land the panel below the sticky
           // canvas + tabs, not at the viewport top (which the sticky canvas covers).
-          mobileStep3 && "scroll-mt-[calc(4rem+var(--canvas-h)+1rem)]",
+          mobileStep3 && "scroll-mt-[calc(var(--header-h)+var(--canvas-h)+1rem)]",
           // Desktop step 1: the panel is exactly as tall as the preview; the garment list
           // scrolls inside it (Logan, 2026-11-26). h-0 + min-h-full = "the row's height".
           step === 1 && !success && "lg:h-0 lg:min-h-full lg:self-stretch",

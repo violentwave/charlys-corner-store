@@ -11,10 +11,10 @@ import { scrollToSection } from "@/components/layout/section-scroll";
 import { accountNav, exploreNav, menuCreateNav, type NavItem } from "@/lib/nav";
 import { site } from "@/lib/site";
 
-const HEADING = "font-heading text-text-3 text-xs tracking-widest uppercase";
+const HEADING = "font-mono text-neon-cyan text-xs tracking-widest uppercase";
 /** Every interactive row is ≥ 44px tall (WCAG 2.5.8 / 2.2 touch target). */
 const ROW =
-  "text-text-2 hover:text-text-1 focus-visible:ring-neon-cyan data-[active=true]:bg-bg-2 data-[active=true]:text-neon-cyan flex min-h-[44px] items-center rounded-md px-3 text-sm font-medium leading-tight transition-colors hover:bg-bg-2";
+  "text-text-2 hover:text-text-1 focus-visible:ring-neon-cyan data-[active=true]:glass-chip data-[active=true]:text-neon-cyan flex min-h-[44px] items-center rounded-md px-3 text-sm font-medium leading-tight transition-colors hover:bg-bg-2/60";
 /**
  * Link lists sit in two columns so the whole menu fits a 720px-tall screen without scrolling
  * (Logan, 2026-11-26); rows stay ≥ 44px tall.
@@ -78,7 +78,7 @@ export function SiteMenu({
     }
   };
 
-  const menuLink = (item: NavItem) => {
+  const menuLink = (item: NavItem, number?: number) => {
     const active = isActive(item);
     return (
       <Link
@@ -91,6 +91,11 @@ export function SiteMenu({
         onClick={(event) => onMenuNavClick(event, item)}
         className={ROW}
       >
+        {number ? (
+          <span aria-hidden="true" className="text-neon-pink mr-1.5 font-mono text-[11px]">
+            {String(number).padStart(2, "0")}
+          </span>
+        ) : null}
         {item.label}
       </Link>
     );
@@ -153,7 +158,7 @@ export function SiteMenu({
 
       {user ? (
         <div className="flex flex-col gap-0.5 px-3">
-          <p className={`${HEADING} px-3 py-1.5`}>Your account</p>
+          <p className={`${HEADING} px-3 py-1.5`}>[ ACCOUNT ]</p>
           <div className={GRID}>
             {accountNav.map(({ label, hash }) => (
               <Link
@@ -174,13 +179,13 @@ export function SiteMenu({
       ) : null}
 
       <div className="flex flex-col gap-0.5 px-3">
-        <p className={`${HEADING} px-3 py-1.5`}>Create</p>
-        <div className={GRID}>{menuCreateNav.map(menuLink)}</div>
+        <p className={`${HEADING} px-3 py-1.5`}>[ CREATE ]</p>
+        <div className={GRID}>{menuCreateNav.map((item) => menuLink(item))}</div>
       </div>
 
       <div className="flex flex-col gap-0.5 px-3">
-        <p className={`${HEADING} px-3 py-1.5`}>Explore</p>
-        <div className={GRID}>{exploreNav.map(menuLink)}</div>
+        <p className={`${HEADING} px-3 py-1.5`}>[ EXPLORE ]</p>
+        <div className={GRID}>{exploreNav.map((item, i) => menuLink(item, i + 1))}</div>
       </div>
 
       {contactStrip}
@@ -191,7 +196,7 @@ export function SiteMenu({
 /** Visitor card: the join pitch plus the three sign-in entry points (Google wins errors + 2FA). */
 function JoinCard({ pathname, googleEnabled, close }: { pathname: string; googleEnabled: boolean; close: () => void }) {
   return (
-    <div className="border-border bg-bg-2 mx-3 mt-3 rounded-2xl border p-3">
+    <div className="glass-chip mx-3 mt-3 rounded-2xl p-3">
       <p className="font-heading text-text-1 text-sm tracking-wide uppercase">Join the pack</p>
       <p className="text-text-2 mt-1 text-sm">
         Save designs, track orders, and get 15% off your next order after your first.

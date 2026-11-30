@@ -15,7 +15,7 @@ export function CartLink({ count }: { count: number }) {
       data-testid="cart-link"
       aria-label={cartLabel(count)}
       transitionTypes={["nav-forward"]}
-      className="text-text-1 hover:bg-bg-2 focus-visible:ring-neon-cyan relative inline-flex h-11 w-11 items-center justify-center rounded-md transition-colors duration-150 focus-visible:ring-2 focus-visible:outline-none"
+      className="glass-chip text-text-1 focus-visible:ring-neon-cyan relative inline-flex h-11 w-11 items-center justify-center rounded-xl transition-colors duration-150 focus-visible:ring-2 focus-visible:outline-none md:w-auto md:gap-2 md:rounded-full md:px-3"
     >
       <svg
         aria-hidden="true"
@@ -32,13 +32,18 @@ export function CartLink({ count }: { count: number }) {
         <circle cx="18" cy="20" r="1.2" />
       </svg>
       {count > 0 ? (
-        <span
-          aria-hidden="true"
-          data-testid="cart-count"
-          className="bg-neon-cyan text-bg-0 absolute top-0.5 right-0.5 min-w-5 rounded-full px-1 text-center font-mono text-[11px] leading-5 font-bold"
-        >
-          {count}
-        </span>
+        <>
+          <span
+            aria-hidden="true"
+            data-testid="cart-count"
+            className="bg-neon-cyan text-bg-0 absolute top-0.5 right-0.5 min-w-5 rounded-full px-1 text-center font-mono text-[11px] leading-5 font-bold md:hidden"
+          >
+            {count}
+          </span>
+          <span aria-hidden="true" className="text-neon-cyan hidden font-mono text-xs md:inline">
+            [{count}]
+          </span>
+        </>
       ) : null}
     </Link>
   );

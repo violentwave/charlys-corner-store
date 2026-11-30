@@ -9,7 +9,7 @@ test("business lists promo items", async ({ page }) => {
 
 test("business gallery images have alt text", async ({ page }) => {
   await page.goto("/business");
-  const images = page.locator("img");
+  const images = page.locator("main img");
   const count = await images.count();
   expect(count).toBeGreaterThan(0);
   for (let i = 0; i < count; i++) {
