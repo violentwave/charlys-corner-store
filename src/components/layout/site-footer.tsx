@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { CookieSettingsButton } from "@/components/analytics/cookie-settings-button";
 import { BackToTop } from "@/components/layout/back-to-top";
 import { CurrentYear } from "@/components/layout/current-year";
 import { TrackOrderLink } from "@/components/layout/track-order-link";
@@ -183,6 +184,7 @@ export function SiteFooter() {
             <p>
               © <CurrentYear /> {site.legalName}
             </p>
+            <CookieSettingsButton />
             <span
               aria-hidden="true"
               className="from-neon-pink/60 hidden h-px flex-1 bg-gradient-to-r to-transparent sm:block"

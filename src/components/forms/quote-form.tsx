@@ -7,6 +7,7 @@ import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
+import { track } from "@/lib/analytics";
 import { FileField } from "./file-field";
 import { FormStatus } from "./form-status";
 import { Input } from "@/components/ui/input";
@@ -63,6 +64,8 @@ export function QuoteForm() {
       }
       setResult(parsed);
       if (parsed.ok) {
+        // Only a count reaches analytics (allowlist): never the free-text items field.
+        track("quote_requested", data.quantity !== undefined ? { items: data.quantity } : {});
         reset();
         setFiles([]);
       }

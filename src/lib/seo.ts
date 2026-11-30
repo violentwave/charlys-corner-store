@@ -7,7 +7,7 @@ import { site } from "@/lib/site";
 import type { FaqItem } from "@/content/faq";
 
 /** The indexable pages (one list for the sitemap, tests and canonicals). */
-export const PUBLIC_ROUTES = ["/", "/about", "/business", "/services", "/contact", "/faq"] as const;
+export const PUBLIC_ROUTES = ["/", "/about", "/business", "/services", "/contact", "/faq", "/privacy"] as const;
 
 /** Absolute URL on the configured origin (site.url). */
 export function absoluteUrl(path: string): string {

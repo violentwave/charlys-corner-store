@@ -121,7 +121,7 @@ Each page prompt is shipped by the agent (Ship section); Claude reviews every me
 
 - [x] Metadata, OG images, sitemap, robots, JSON-LD (LocalBusiness, FAQ, Breadcrumb; Product waits for the shop)
 - [ ] City/service landing pages (Brief §2.4)
-- [ ] Analytics: GA4 behind our own cookie banner (Consent Mode v2, decision 2026-11-29) + builder funnel events; Search Console
+- [x] Analytics: GA4 behind our own cookie banner (Consent Mode v2, decision 2026-11-29) + builder funnel events; Search Console still open (DNS/owner work)
 - [ ] Accessibility audit (axe + manual keyboard pass); Lighthouse targets
 - [ ] R2 lifecycle rule on the production bucket ("delete-mockups-30-days"): delete objects under `mockups/` after 30 days (`src/lib/retention.ts`); nothing on `orders/`, `uploads/`, `quotes/`
 - [ ] R2 bucket CORS: allow `GET` from the site origin (the /design restore link fetches the original artwork from a signed R2 URL in the browser); MinIO allows it locally by default

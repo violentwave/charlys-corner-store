@@ -10,6 +10,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { track } from "@/lib/analytics";
 import type { CartItemView } from "@/lib/cart";
 import { CART_CHANGED_EVENT } from "@/lib/cart-events";
 
@@ -102,6 +103,7 @@ export function CartView() {
         | null;
       if (res.ok && data?.ok) {
         setSent({ orderId: data.orderId, itemCount: data.itemCount });
+        track("cart_submitted", { items: data.itemCount });
         window.dispatchEvent(new Event(CART_CHANGED_EVENT));
         return;
       }
