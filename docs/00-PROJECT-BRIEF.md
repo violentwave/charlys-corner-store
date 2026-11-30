@@ -54,19 +54,40 @@ Replace the Weebly site with a **fully custom, fast, mobile-first website** that
 
 ## 6. Open questions for the owner
 
-Track answers here. They block specific roadmap items. ✅ = answered (2026-11-23), ◐ = partial, ☐ = open.
+Track answers here. They block specific roadmap items. ✅ = answered, ◐ = partial, ☐ = open. **The owner fills them in on the shared doc ["Charly's Corner Store: website info to fill in"](https://claude.ai/artifact/XvaNUHcuprL5pwBFUX1Rhf) (2026-11-29)**; copy answers back here, then into `src/lib/site.ts` / `src/content/*`, and remove the matching `TODO(content)`. Numbers stay stable because code comments cite them (e.g. "Brief Q3").
 
-1. ◐ Contact: **email CHARLYSCORNERSTORE@GMAIL.COM** ✅. Phone, address (or "by appointment"), hours, and socials (IG/FB/TikTok) are still open.
-2. ◐ **Payments:** ✅ Square, his existing account (Logan, 2026-11-26). Still needed: a Square developer app under his account (access token + location ID), Apple Pay / Google Pay / Cash App Pay turned on for online checkout.
-3. ☐ Real pricing rules for custom orders: per-garment base price, per-print-location upcharge, quantity breaks, rush fee? Also pricing for cards, flyers, stickers, lanyards, and pillows.
-4. ◐ Blanks: **Gildan is always stocked** ✅, and they'll print on anything brought in or requested ✅. Still open: confirm the styles the builder now assumes (Gildan 5000 tee, 5400 long sleeve, 18500 hoodie, 2200 tank, 8800 polo; Bella+Canvas 3200 baseball tee; Richardson 112 trucker hat), which colors/combos he stocks of each, and the polo/tank color lists.
-5. ✅ **Polo and Tank stay in the new builder** (6 garments total).
-6. ✅ Coupon: **one per email, 1-year expiry, $30 minimum order.** Still open: does it apply to catalog items, custom orders, or both? (Default assumption: both.)
-7. ☐ Turnaround times, shipping vs local pickup, minimum order quantities?
-8. ◐ Temporary logo received (`Assets/Logo.png`) ✅. Fix the "Apperal" typo. Still need a vector logo plus photos of Charly the dog 🐶. Logan will supply better past-work photos for the portfolio.
-9. ✅ One inbox for all notifications: **CHARLYSCORNERSTORE@GMAIL.COM**.
-10. ◐ **Hosting:** owner is fine with a small monthly fee and already owns his domain ✅ (relayed by Logan). Planned host: Render, about $13/month. Still open: who has the login for his domain registrar/DNS, and does he approve opening the hosting account in his own name with his card? (Account email = his; add Logan as a team member if the plan allows.)
-11. ☐ OK to show client work (logos on past jobs) in the online portfolio?
-12. ☐ **Max print sizes** per location (the builder assumes Full Front/Back 12″ × 14″, hoodie front 12″ × 10″ above the pocket, Front Chest 10″ × 5″, Left Chest 4″ × 4″, sleeves 3.5″ wide, hat front 4″ × 2.25″). Can the press do bigger (oversized/jumbo prints, e.g. 14″ × 16″ or more)? Logan, 2026-11-25: the print box feels small.
-13. ☐ **Performance shirts:** we use Gildan 42000 (tee) and 42400 (long sleeve), S–3XL. Gildan doesn't advertise a UPF rating for them: may the site say "UV protection"? If he stocks a UPF 50+ blank instead (or as well), which one? Youth/ladies versions wanted?
-14. ✅ **Print methods:** he runs all of them in house: screen printing, DTF, DTG, embroidery, sublimation, heat-transfer vinyl (Logan, 2026-11-26).
+**Contact & shop basics**
+
+- **Q1.** ◐ Contact: **email CHARLYSCORNERSTORE@GMAIL.COM** ✅. Still open: phone, street address (or "by appointment" / a pickup spot), hours, socials (IG/FB/TikTok). Unlocks the header/footer/Contact details, the FAQ hours/address answers and the LocalBusiness JSON-LD.
+- **Q15.** ☐ **Towns to target** in Google (e.g. Port St. Lucie, Stuart, Fort Pierce, Jensen Beach, Vero Beach). Unlocks the city landing pages (roadmap Phase 6).
+
+**Pricing & ordering**
+
+- **Q3.** ☐ Pricing rules for custom orders: per-garment base price, per-print-location upcharge, quantity breaks, rush fee. Also **confirm the old catalog prices** (`src/content/catalog.ts`) and price flyers, stickers, lanyards and pillows (not listed on the old site). Unlocks shop prices and, later, instant quotes.
+- **Q7.** ☐ Turnaround times, rush, shipping vs local pickup (and shipping cost), minimum order quantities. Unlocks the hidden FAQ answers (`src/content/faq.ts`).
+- **Q6.** ◐ Coupon: **one per email, 1-year expiry, $30 minimum** ✅; issued after the first paid order ✅ (2026-11-26). Still open: custom orders, shop items, or both? (Default assumption: both.)
+- **Q2.** ◐ **Payments:** Square, his existing account ✅. Still needed: a Square developer app under his account (access token + location ID); Apple Pay / Google Pay / Cash App Pay turned on for online checkout.
+
+**Blanks, colors & printing**
+
+- **Q4.** ◐ Blanks: **Gildan is always stocked** ✅, and he prints on anything brought in or requested ✅. Still open: confirm the styles the builder assumes (Gildan 5000 tee, 5400 long sleeve, 42000/42400 performance, 18500 hoodie, 2200 tank, 8800 polo; Bella+Canvas 3200 baseball tee; Richardson 112 trucker hat), which colors/combos he stocks of each (or keep the full brand lists), and the polo/tank color lists.
+- **Q5.** ✅ Polo and Tank stay in the builder.
+- **Q12.** ☐ **Max print sizes** per location (assumed: Full Front/Back 12″ × 14″, hoodie front 12″ × 10″, Front Chest 10″ × 5″, Left Chest 4″ × 4″, sleeves 3.5″ wide, hat front 4″ × 2.25″). Can the press do bigger? (Logan: the print box feels small.)
+- **Q13.** ☐ **Performance shirts:** may the site say "UV / sun protection"? Gildan lists no UPF rating for 42000/42400, so only if his blank has one. **Youth or women's cuts** wanted in the builder?
+- **Q14.** ✅ Print methods: all in house (screen printing, DTF, DTG, embroidery, sublimation, heat-transfer vinyl).
+
+**Photos, story & permissions**
+
+- **Q8.** ◐ Temporary logo received ✅. Still open: a vector logo (and OK to fix "Apperal" → "Apparel"), photos of Charly the dog 🐶 and the shop, the owners' names and founding year for About. Logan supplies better past-work photos.
+- **Q11.** ☐ OK to show client work (logos on past jobs) in the portfolio? Blocks launch of the `clientWork: true` items in `src/content/portfolio.ts`.
+- **Q16.** ☐ OK to show customer **reviews** (e.g. from Google), and which ones? (Never invent testimonials.)
+- **Q17.** ☐ Memorial shirt name: **"Omari Lewis" or "Omari Linzell Williams"?** The old site uses both (`src/content/catalog.ts`).
+
+**Accounts (in the owner's name; Logan added as a helper)**
+
+- **Q10.** ◐ **Hosting:** fine with a small monthly fee, owns his domain ✅. Still open: OK to open Render (about $13/month) with his email and card; who has the domain registrar login and where it's registered.
+- **Q18.** ☐ The **Google account** for GA4 and Search Console (decision 2026-11-29 in `02`).
+
+**Answered**
+
+- **Q9.** ✅ One inbox for all notifications: CHARLYSCORNERSTORE@GMAIL.COM.
