@@ -119,6 +119,8 @@ Utilities (in `src/app/globals.css`): `glass` (tint over bg + blur + border + sh
 
 Collapse rule: once `scrollY > 24px`, the status strip and the phone page row collapse (height → 0, opacity → 0, 200ms `--ease-out-neon`); the bar itself never collapses. The phone page row returns on upward scroll > 8px. Reduced motion: instant. Reduced transparency: solid panels.
 
+**Compact hold:** a screen that pins content under the header calls `useHoldHeaderCompact(true)` (`src/components/layout/header-compact.ts`). The header then stays bar-only, one height, until released: no status strip and no show-on-scroll-up page row. The builder holds it on phone step 3, because the fixed canvas sits at `--header-h` and a header that changed height would push the canvas over the panel below it. Never fix that by turning off the canvas's `pointer-events`: phones must be able to drag layers.
+
 ## Inspiration references (from research)
 - Rapid Silk Screen: Bungee Inline + Nunito pairing (retro display, friendly body)
 - Muzli dark-mode set: glass cards, sticky blur nav, gradient pill CTAs
