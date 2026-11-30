@@ -5,17 +5,18 @@ import { PageHeader } from "@/components/sections/page-header";
 import { PageTransition } from "@/components/layout/page-transition";
 import { Section } from "@/components/sections/section";
 import { faq } from "@/content/faq";
-import { breadcrumbJsonLd, faqJsonLd, jsonLdScript } from "@/lib/seo";
+import { breadcrumbJsonLd, faqJsonLd, jsonLdScript, pageOpenGraph } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "FAQ",
   description: `Frequently asked questions about custom printing at ${site.name} in ${site.city}, ${site.region}.`,
   alternates: { canonical: "/faq" },
-  openGraph: {
-    title: "FAQ",
-    description: `Frequently asked questions about custom printing at ${site.name} in ${site.city}, ${site.region}.`,
-  },
+  openGraph: pageOpenGraph(
+    "/faq",
+    "FAQ",
+    `Frequently asked questions about custom printing at ${site.name} in ${site.city}, ${site.region}.`,
+  ),
 };
 
 export default function FaqPage() {

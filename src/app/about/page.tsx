@@ -8,17 +8,18 @@ import { Section } from "@/components/sections/section";
 import { ContactForm } from "@/components/forms/contact-form";
 import { PageTransition } from "@/components/layout/page-transition";
 import { about } from "@/content/about";
-import { breadcrumbJsonLd, jsonLdScript } from "@/lib/seo";
+import { breadcrumbJsonLd, jsonLdScript, pageOpenGraph } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About",
   description: `The story behind ${site.name}: custom tees, hats, hoodies, and promo products in ${site.city}, ${site.region}.`,
   alternates: { canonical: "/about" },
-  openGraph: {
-    title: `About ${site.name}`,
-    description: `The story behind ${site.name}: custom tees, hats, hoodies, and promo products in ${site.city}, ${site.region}.`,
-  },
+  openGraph: pageOpenGraph(
+    "/about",
+    `About ${site.name}`,
+    `The story behind ${site.name}: custom tees, hats, hoodies, and promo products in ${site.city}, ${site.region}.`,
+  ),
 };
 
 export default function AboutPage() {

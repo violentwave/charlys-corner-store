@@ -12,7 +12,7 @@ import { Suspense } from "react";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { Toaster } from "@/components/ui/toast";
-import { jsonLdScript, localBusinessJsonLd } from "@/lib/seo";
+import { jsonLdScript, localBusinessJsonLd, pageOpenGraph } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -22,14 +22,11 @@ export const metadata: Metadata = {
     template: `%s | ${site.name}`,
   },
   description: `Custom tees, hats, hoodies, and promo products printed in ${site.city}, ${site.region}. Design your own mockup online. ${site.tagline}!`,
-  openGraph: {
-    type: "website",
-    siteName: site.name,
-    locale: "en_US",
-    url: "/",
-    title: `Custom T-Shirts & Screen Printing in ${site.city}, ${site.region}`,
-    description: `Custom tees, hats, hoodies, and promo products printed in ${site.city}, ${site.region}. ${site.tagline}!`,
-  },
+  openGraph: pageOpenGraph(
+    "/",
+    `Custom T-Shirts & Screen Printing in ${site.city}, ${site.region}`,
+    `Custom tees, hats, hoodies, and promo products printed in ${site.city}, ${site.region}. ${site.tagline}!`,
+  ),
   twitter: { card: "summary_large_image" },
 };
 

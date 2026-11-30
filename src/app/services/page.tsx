@@ -6,17 +6,18 @@ import { PageHeader } from "@/components/sections/page-header";
 import { PageTransition } from "@/components/layout/page-transition";
 import { Section } from "@/components/sections/section";
 import { services } from "@/content/services";
-import { breadcrumbJsonLd, jsonLdScript } from "@/lib/seo";
+import { breadcrumbJsonLd, jsonLdScript, pageOpenGraph } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Services",
   description: `Screen printing, DTF, embroidery, and print/promo products in ${site.city}, ${site.region}.`,
   alternates: { canonical: "/services" },
-  openGraph: {
-    title: "Services",
-    description: `Screen printing, DTF, embroidery, and print/promo products in ${site.city}, ${site.region}.`,
-  },
+  openGraph: pageOpenGraph(
+    "/services",
+    "Services",
+    `Screen printing, DTF, embroidery, and print/promo products in ${site.city}, ${site.region}.`,
+  ),
 };
 
 export default function ServicesPage() {

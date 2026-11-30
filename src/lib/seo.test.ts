@@ -4,6 +4,7 @@ import { faq } from "@/content/faq";
 import { site } from "@/lib/site";
 
 import {
+  pageOpenGraph,
   absoluteUrl,
   breadcrumbJsonLd,
   faqJsonLd,
@@ -131,5 +132,15 @@ describe("breadcrumbJsonLd", () => {
     expect(list[0]!.position).toBe(1);
     expect(list[1]!.position).toBe(2);
     expect(list[1]!.item).toBe(absoluteUrl("/about"));
+  });
+});
+
+describe("pageOpenGraph", () => {
+  it("keeps the site-wide fields and image on every page (Next replaces a parent's openGraph)", () => {
+    const og = pageOpenGraph("/faq", "FAQ", "desc");
+    expect(og).toMatchObject({ type: "website", siteName: site.name, locale: "en_US", url: "/faq" });
+    expect(og.images[0]).toMatchObject({ url: "/opengraph-image", width: 1200, height: 630 });
+    expect(og.title).toBe(`FAQ | ${site.name}`);
+    expect(pageOpenGraph("/about", `About ${site.name}`, "d").title).toBe(`About ${site.name}`);
   });
 });
