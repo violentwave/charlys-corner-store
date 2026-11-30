@@ -15,7 +15,7 @@
 - [ ] Hosting decided: **Render** (see `02` → Hosting and portability). Re-check Render pricing and Hobby workspace terms, then open the account **in the owner's name** (his email and card)
 - [ ] `render.yaml` blueprint (Node web service + Postgres) and a Render service linked to the repo, auto-deploy from `main`; PR preview deploys if the plan includes them
 - [ ] Branch protection on `main` (require CI to pass)
-- [ ] Send the owner the remaining open questions (Brief §6)
+- [x] Send the owner the remaining open questions (Brief §6): shared fill-in doc, 2026-11-29
 - [ ] Download all current-site images and copy (migration backup)
 - [ ] Fix the logo typo ("Apperal" → "Apparel") and get a vector version
 
