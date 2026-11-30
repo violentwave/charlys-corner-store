@@ -21,6 +21,13 @@ export default defineConfig({
     // The test-only /api/test/* helpers (they 404 without both flags) and the memory
     // storage driver, matching CI: e2e must never write to the real dev bucket, and
     // restore-link artwork must be same-origin (R2 CORS is a Phase 6 item).
-    env: { ...process.env, ENABLE_TEST_HOOKS: "1", STORAGE_DRIVER: "memory" },
+    env: {
+      ...process.env,
+      ENABLE_TEST_HOOKS: "1",
+      STORAGE_DRIVER: "memory",
+      // Look like the production origin so robots.txt/sitemap/canonicals are assertable
+      // (seo.spec). Next gives process env precedence over .env.local.
+      NEXT_PUBLIC_SITE_URL: "https://charlyscornerstoreteesandapparel.com",
+    },
   },
 });

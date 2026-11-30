@@ -16,6 +16,11 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   description: `Custom tees, hats, hoodies, and promo products in ${site.city}, ${site.region}. ${site.tagline}!`,
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: `Custom T-Shirts & Screen Printing in ${site.city}, ${site.region}`,
+    description: `Custom tees, hats, hoodies, and promo products in ${site.city}, ${site.region}. ${site.tagline}!`,
+  },
 };
 
 export default function Home() {

@@ -8,16 +8,28 @@ import { businessProducts } from "@/components/sections/business-products";
 import { QuoteForm } from "@/components/forms/quote-form";
 import { PageTransition } from "@/components/layout/page-transition";
 import { legacyPromoItems } from "@/content/catalog";
+import { breadcrumbJsonLd, jsonLdScript } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Business & Promotional Products",
   description: `Brand your business with custom hats, koozies, totes, mouse pads, pop sockets, cards, flyers, stickers, lanyards, pillows, and banners in ${site.city}, ${site.region}.`,
+  alternates: { canonical: "/business" },
+  openGraph: {
+    title: "Business & Promotional Products",
+    description: `Brand your business with custom hats, koozies, totes, mouse pads, pop sockets, cards, flyers, stickers, lanyards, pillows, and banners in ${site.city}, ${site.region}.`,
+  },
 };
 
 export default function BusinessPage() {
   return (
     <PageTransition>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: jsonLdScript(breadcrumbJsonLd([{ name: "Business & Promo", href: "/business" }])),
+        }}
+      />
       <Section>
         <PageHeader
           eyebrow="Business & promo"
